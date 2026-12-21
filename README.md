@@ -50,8 +50,3 @@ For individual commands, expected outputs and acceptance criteria, follow the [r
 
 
 All seven experiment suites were successfully reproduced in a separate Windows workspace using Python 3.8.19, with the integrity of all 2,127 runtime files verified. The complete checked results are in [the verification report](docs/VERIFICATION.md).
-
-
-## Access and licensing
-
-Private research review copy. An open-source license and public redistribution authorization have not been established; see [license status](LICENSE_PENDING.md). Obtain the original data directly from the providers. Prepared assets and historical verification references are not included in Git and must only be made available with appropriate permission. No public data bundle or release URL is claimed.
