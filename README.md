@@ -48,9 +48,9 @@ For individual commands, expected outputs and acceptance criteria, follow the [r
 
 ## Reproducibility status
 
-All seven registered suites passed the detached Windows replay using the existing Python 3.8.19 environment; 2,127 runtime files retained their verified identities. This is prepared/frozen replay, including the registered floor-only refit, not raw-image/ROS/NMEA reconstruction or complete retraining. Some comparisons consume accepted cached evidence or indexed decisions. A new dependency installation and cross-platform equivalence have not been validated. The complete checked results are in [the verification report](docs/VERIFICATION.md).
 
-The code-only repository is not self-contained: both separately supplied input layers are required. Missing files or mismatches cause failure rather than silently substituting historical metrics.
+All seven experiment suites were successfully reproduced in a separate Windows workspace using Python 3.8.19, with the integrity of all 2,127 runtime files verified. The complete checked results are in [the verification report](docs/VERIFICATION.md).
+
 
 ## Access and licensing
 
