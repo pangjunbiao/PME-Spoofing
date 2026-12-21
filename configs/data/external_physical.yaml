@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "activity_name": "External Physical Calibration and Causal IMU Factors",
+  "stage_number": 5,
+  "accepted_input_parent": {
+    "run_id": "PUBLISHED_COMPARATORS_AND_EXTERNAL_READINESS_20261201T234418959719Z_6278f3",
+    "manifest_sha256": "5575fc6661da821620cf85ec9939227a5be502025cf0491e55f2784d95d151c3",
+    "package_manifest_sha256": "79f79f671e75fa8959101455fe1d42bff98920bda40ea5723b5b131e0f5f0599",
+    "input_audit_sha256": "918fc67ccca53a38edbd2083b1a9af81f0c3acfb88f60ee12d53c833e3905304"
+  },
+  "reference": {
+    "drive": "UrbanNav-HK-Medium-Urban-1",
+    "filename": "UrbanNav_TST_GT_raw.txt",
+    "sha256": "9d48bb497878aafbd17290789560394c72ecafec20c9e0eaff448418695d92bf",
+    "role": "CALIBRATION_ONLY",
+    "date": "20210517",
+    "gps_utc_offset_s": 18
+  },
+  "calibration": {
+    "startup_window_s": 8.0,
+    "reference_label_age_s": 1.1,
+    "startup_max_reference_speed_mps": 0.15,
+    "startup_min_samples": 400,
+    "reference_quality_codes": [
+      1,
+      2
+    ],
+    "gravity_mps2": 9.80665,
+    "maximum_imu_age_s": 0.05,
+    "force_history_min_samples": 80,
+    "fit_fraction": 0.7,
+    "minimum_fit_intervals": 100,
+    "minimum_check_intervals": 40,
+    "covariance_ridge_m2ps4": 1e-06,
+    "region_quantile": 0.995
+  },
+  "review_limits": {
+    "maximum_effective_force_bias_norm_mps2": 2.0,
+    "maximum_check_median_rate_residual_mps2": 1.0,
+    "maximum_median_relative_rotation_error_deg": 3.0
+  },
+  "protocol": {
+    "detector_scoring_enabled": false,
+    "rtk_requirement_unchanged": true,
+    "held_reference_reading": false,
+    "held_fitting": false,
+    "neural_retraining": false,
+    "context_model": "SAME_ARCHITECTURE_MEDIUM_NORMAL_FIT",
+    "held_gyro_correction": "FIXED_CALIBRATION_DRIVE_GYRO_ZERO",
+    "context_refit_authorized": true,
+    "context_training_role": "CALIBRATION_ONLY",
+    "context_readout_cutoff": 0.95,
+    "transfer_claim": "NORMAL_CALIBRATED_TRANSFER_NOT_ZERO_SHOT",
+    "authorization": "User delegated the choice of the best external context strategy after the original frozen protocol limitation was explained."
+  },
+  "sources": {
+    "reference_layout": "https://github.com/IPNL-POLYU/UrbanNavDataset/blob/master/tools/gt_vis/data/UrbanNav_TST_GT_raw.txt",
+    "attitude_formula": "https://github.com/IPNL-POLYU/UrbanNavDataset/blob/master/tools/gt_vis/convert_novatel_to_pose.py",
+    "mounting": "Per-drive original extrinsic.yaml; do not use the converter demo LiDAR translation of 0.42 m.",
+    "span_conventions": "https://docs.novatel.com/OEM7/Content/SPAN_Operation/Definition_Reference_Frames.htm"
+  }
+}

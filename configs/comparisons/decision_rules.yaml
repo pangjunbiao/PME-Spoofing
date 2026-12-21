@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "grids": {
+    "CUSUM": [
+      {
+        "kind": "CUSUM",
+        "kappa": 0.05
+      },
+      {
+        "kind": "CUSUM",
+        "kappa": 0.1
+      },
+      {
+        "kind": "CUSUM",
+        "kappa": 0.25
+      },
+      {
+        "kind": "CUSUM",
+        "kappa": 0.5
+      },
+      {
+        "kind": "CUSUM",
+        "kappa": 1.0
+      }
+    ],
+    "EWMA": [
+      {
+        "kind": "EWMA",
+        "lambda": 0.02
+      },
+      {
+        "kind": "EWMA",
+        "lambda": 0.05
+      },
+      {
+        "kind": "EWMA",
+        "lambda": 0.1
+      },
+      {
+        "kind": "EWMA",
+        "lambda": 0.25
+      },
+      {
+        "kind": "EWMA",
+        "lambda": 0.5
+      },
+      {
+        "kind": "EWMA",
+        "lambda": 1.0
+      }
+    ],
+    "SR": [
+      {
+        "kind": "SR",
+        "delta": 0.05
+      },
+      {
+        "kind": "SR",
+        "delta": 0.1
+      },
+      {
+        "kind": "SR",
+        "delta": 0.25
+      },
+      {
+        "kind": "SR",
+        "delta": 0.5
+      },
+      {
+        "kind": "SR",
+        "delta": 1.0
+      }
+    ],
+    "SINGLE": [
+      {
+        "kind": "SINGLE"
+      }
+    ]
+  },
+  "calibration": "normal FIT maximum zero-state restart envelope plus numerical margin",
+  "selection": "FIT only: strict before5m, capped180 delay, weak before5m",
+  "inputs": [
+    "common PME",
+    "matched MLP composite"
+  ]
+}

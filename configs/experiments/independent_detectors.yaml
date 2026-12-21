@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "version": "STANDARD_BASELINES_V3",
+  "stage_number": 7,
+  "activity_name": "Standard Baselines and Detection-Time Reporting",
+  "foundation": {
+    "run_id": "VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac",
+    "manifest_sha256": "89c686e061d3955be2485b5d146e1041a184be738a3e87de7f509bb4d18e5c87",
+    "package_manifest_sha256": "e7292e27a77e30ada8b604416f0e85e13fce586a8e34983d0f3867b27714bf71"
+  },
+  "accepted_baseline_parent": {
+    "run_id": "INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968",
+    "manifest_sha256": "e0839337ad2763964b85e51b6aae4cd715e9c50a2a34c2fcbf1fd5110c74a657",
+    "package_manifest_sha256": "31b1d1c2852e161452ee0f0f6a6227c464d8d150aed365a724fad15227056235"
+  },
+  "methods": [
+    "DIRECT",
+    "CUSUM",
+    "EWMA",
+    "SR",
+    "MLP",
+    "CFC"
+  ],
+  "physical": {
+    "maximum_imu_age_s": 0.02,
+    "maximum_GNSS_gap_s": 2.5,
+    "startup_s": 8.0,
+    "tilt_time_constant_s": 30.0,
+    "tilt_correction_max_gyro_radps": 0.03,
+    "GNSS_velocity_span_rows": 3,
+    "heading_min_speed_mps": 0.5,
+    "warmup_s": 30.0,
+    "windows_s": [
+      5.0,
+      15.0,
+      30.0,
+      60.0
+    ]
+  },
+  "classical": {
+    "views": [
+      "velocity",
+      "joint",
+      "course"
+    ],
+    "quality_normalization": [
+      false,
+      true
+    ],
+    "persistence": [
+      1,
+      3
+    ],
+    "parameters": {
+      "DIRECT": [
+        1.0
+      ],
+      "CUSUM": [
+        0.25,
+        0.5,
+        1.0
+      ],
+      "EWMA": [
+        0.05,
+        0.15,
+        0.3
+      ],
+      "SR": [
+        1.25,
+        1.5,
+        2.0
+      ]
+    }
+  },
+  "normal_budget_per_hour": 2.0,
+  "guard_multipliers": [
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "neural": {
+    "search_seed": 17,
+    "ensemble_seeds": [
+      17,
+      29,
+      43
+    ],
+    "max_epochs": 40,
+    "validation_every": 5,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "prediction_batch_size": 2048,
+    "gradient_clip": 1.0,
+    "dropout": 0.1,
+    "minimum_supported_history_rows": 8,
+    "cpu_threads": 1,
+    "search": [
+      {
+        "history_rows": 13,
+        "hidden_width": 16
+      },
+      {
+        "history_rows": 13,
+        "hidden_width": 32
+      },
+      {
+        "history_rows": 32,
+        "hidden_width": 32
+      },
+      {
+        "history_rows": 32,
+        "hidden_width": 64
+      }
+    ],
+    "positive_window": "180s",
+    "checkpoint_epochs": [
+      1,
+      5,
+      10,
+      20,
+      40
+    ],
+    "normal_quantiles": [
+      0.9,
+      0.95,
+      0.975,
+      0.99,
+      0.995,
+      1.0
+    ],
+    "development_normal_budget_per_hour": 5.0,
+    "persistence": [
+      1
+    ]
+  },
+  "minimum_free_space_GiB": 2.5,
+  "training_role": "DEVELOPMENT_FIT",
+  "selection_role": "DEVELOPMENT_VALIDATION",
+  "check_role": "INSPECTED_CROSS_DAY_CHECK",
+  "external_scope": "URBANNAV_NOT_RERUN_OR_CHANGED_IN_THIS_REPAIR",
+  "selection_rule": "Frozen V2 classical methods. New MLP/CfC profile, epoch and normal-only guard selected by validation before5m, before10m, detection180, then all-case delay, within declared observed FIT and validation normal event budgets. No cross-day selection.",
+  "scientific_scope": "Development extension; conventional V2 baselines reused without retuning; standalone MLP/CfC fitted on independent V2 sensor features. No PME/GSD modules or weights. Neural training uses supported post-onset positives up to 180 s. Normal calibration budgets differ from the frozen classical recipe and actual FA/h is always reported. Not a new blind test or faithful GNSS SOTA reproduction.",
+  "selected_method_parent": {
+    "run_id": "INDEPENDENT_DETECTOR_COMPARISONS_20261202T132359308691Z_ec4ac9",
+    "manifest_sha256": "03a975e2da6ee2d9161c96c59ff801be978542c421dc2be9509812b9896dce3d",
+    "package_manifest_sha256": "8cec220604bd807e9e7dcf6c8d1c6f30493561ffc843c4423d2274f3d50160fe"
+  }
+}

@@ -1,0 +1,14 @@
+# Provisional requirements for Project Setup and Run Records and
+# Verified Data and Causal IMU Foundation, and frozen PME-GSD reproduction.
+# Existing NumPy 1.24.4 meets this requirement. No installation is needed.
+# Do not replace or upgrade the existing PyTorch/CUDA environment.
+# Per-run environment.json records all installed versions.
+# The complete scientific lock is finalized with later fitting/comparison work.
+numpy>=1.24,<3
+
+# Learning stage: existing user versions satisfy these; no upgrade required.
+torch>=1.13,<3
+ncps==1.0.1
+
+# Experiment figures; no automatic installation or upgrade.
+matplotlib>=3.5,<4

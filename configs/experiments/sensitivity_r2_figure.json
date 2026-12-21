@@ -1,0 +1,60 @@
+{
+  "version": "SENSITIVITY_R2_FIGURE_V1",
+  "defaults": {
+    "tau_s": 30.0,
+    "kappa": 0.25,
+    "eta": 0.5,
+    "persistence_rows": 2
+  },
+  "grids": {
+    "tau_s": [
+      10.0,
+      20.0,
+      30.0,
+      45.0,
+      60.0
+    ],
+    "kappa": [
+      0.0,
+      0.125,
+      0.25,
+      0.375,
+      0.5
+    ],
+    "eta": [
+      0.25,
+      0.375,
+      0.5,
+      0.625,
+      0.75
+    ],
+    "persistence_rows": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "protocol": "NORMAL_FIT_RECALIBRATED",
+  "roles": [
+    "DEVELOPMENT_VALIDATION",
+    "INSPECTED_CROSS_DAY_CHECK"
+  ],
+  "detector_replay": false,
+  "neural_training": false,
+  "setting_selection": false,
+  "output_directory": "outputs/paper_figure/sensitivity",
+  "grid_parent": {
+    "run_id": "TEX-CUP_GSD_JOINT_SEARCH_20261207T012757369524Z_121445",
+    "manifest_sha256": "cf05bc053fdecfb89e76ddd22f67dd103776438ad31f3355a33e4eff8d8c24a0",
+    "index_path": "audit/REVIEW_CONTENTS.json",
+    "index_sha256": "a3e4cc022afa719b1a392431169075221466de2c15023070ffecdda0cb14009e"
+  },
+  "accepted_ablation": {
+    "run_id": "TEX-CUP_COMPONENT_ABLATIONS_R2_20261207T031116931147Z_caebbb",
+    "manifest_sha256": "1b2e2f26d0eb5837ddb8bf11260db628745c9506412e26217c10bf86dd5e1620",
+    "index_path": "audit/REVIEW_CONTENTS.json",
+    "index_sha256": "c50ed066199182a0fcb8638141a00fa5c15aeb44f4934cfd78600ef7a9008b5e"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "method": "PME-GSD",
+  "receiver": "RTK_ONLY",
+  "selected_historical_method": "REFINE_CORROBORATED_GUARD",
+  "long_window_s": 60,
+  "long_stride_epochs": 5,
+  "short_increment_lag_epochs": 3,
+  "short_aggregate": 5,
+  "velocity_average_epochs": 2,
+  "history_rows": 13,
+  "persistence_rows": 3,
+  "own_and_shared_waiting_s": 60,
+  "architecture": {
+    "long": [
+      91,
+      4,
+      4,
+      1
+    ],
+    "short": [
+      169,
+      16,
+      16,
+      1
+    ],
+    "activation": "tanh",
+    "replicas": [
+      17,
+      29,
+      43
+    ],
+    "ensemble": "softplus(mean replica logit)"
+  },
+  "monitoring_inputs": [
+    "GNSS operational fields",
+    "frozen causal IMU factors and context"
+  ],
+  "training": false
+}

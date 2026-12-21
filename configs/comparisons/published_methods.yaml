@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "mode": "SOURCE_AND_INPUT_PREREQUISITE_AUDIT",
+  "accepted_learning_parent": {
+    "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T153746567402Z_43bf36",
+    "manifest_sha256": "fbc94272fda3b4696bc750b09419f5aeb9c0916647997cbd07a0f64116498f8e",
+    "package_manifest_sha256": "b88fa47e2bff74b984f65abfd44daf5a1dd6378c22ac7208dc6a4348c894385f"
+  },
+  "enabled_detector_replays": [],
+  "methods": [
+    {
+      "id": "PADS_O",
+      "name": "Position-based Attack Detection Scheme, onboard-only",
+      "source_urls": [
+        "https://nss.proj.kth.se/publications/fulltext/Journal_GNSS_Info_Oppo.pdf",
+        "https://doi.org/10.1109/JIOT.2025.3581443"
+      ],
+      "source_access": "Author manuscript accessible; relevant formulation reviewed",
+      "implementation_status": "NOT_REPRODUCED",
+      "source_mechanism": "Motion-constrained position regression (4)-(7); residual uncertainty (8)-(11); temporal fusion (12); anomaly score (17) and screening feedback.",
+      "required_inputs": [
+        "GNSS positions",
+        "time",
+        "onboard orientation",
+        "velocity/acceleration or disclosed source-supported alternatives"
+      ],
+      "unresolved": [
+        "World-frame orientation and initialization not established by the current relative IMU interface.",
+        "Fix the GP, LODA and screening recipe and verify equation-to-code mapping.",
+        "Any changed attitude or shared-report policy must be disclosed as adaptation."
+      ]
+    },
+    {
+      "id": "CECCATO_IMU_GLRT",
+      "name": "Generalized Likelihood Ratio Test for GNSS Spoofing Detection in Devices with IMU",
+      "source_urls": [
+        "https://research.unipd.it/handle/11577/3399691",
+        "https://doi.org/10.1109/TIFS.2021.3083414"
+      ],
+      "source_access": "Official abstract; full publisher PDF restricted in the repository",
+      "implementation_status": "NOT_REPRODUCED",
+      "source_mechanism": "Magnetometer/gyro orientation followed by maximum-likelihood motion estimation and GLRT.",
+      "required_inputs": [
+        "GNSS",
+        "IMU",
+        "magnetometer-supported orientation in original method"
+      ],
+      "unresolved": [
+        "Obtain the full derivation or authors implementation before a faithful reproduction.",
+        "Magnetometer input is not verified in the operational interface; reference orientation is prohibited."
+      ]
+    },
+    {
+      "id": "ROTHMAIER_METRIC_COMBINATION",
+      "name": "A Framework for GNSS Spoofing Detection through Combinations of Metrics",
+      "source_urls": [
+        "https://github.com/stanford-gps-lab/spoofing-detection",
+        "https://doi.org/10.1109/TAES.2021.3082673",
+        "https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Rothmaier_IONGNSS_2021_MultiMetricDetection.pdf"
+      ],
+      "source_access": "Author repository index and calibration/application companion paper reviewed",
+      "implementation_status": "NOT_REPRODUCED",
+      "source_mechanism": "Joint metric-distribution GLRT; demonstrated with power, signal distortion and pseudorange residual metrics.",
+      "required_inputs": [
+        "Specified metric observations",
+        "Nominal distribution and attack model calibration"
+      ],
+      "unresolved": [
+        "The RF metric set is absent from the PVT/IMU operational interface.",
+        "A combination of empirical PME scores would be a separate disclosed adaptation; published false-alert guarantees cannot be imported."
+      ]
+    }
+  ]
+}

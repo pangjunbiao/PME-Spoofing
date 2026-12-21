@@ -1,0 +1,22 @@
+[
+  {
+    "path": "src/evidence/pme.py",
+    "original_sha256": "44f6390e0464ae9a48bfe20e354e5e7d1bbee6ccde13ce2f5dc4080a6e065674",
+    "instrumented_sha256": "d7b8db20d1636b5de2e622a2303749f027affac446e734e88e15434bb710983f"
+  },
+  {
+    "path": "src/detection/gsd.py",
+    "original_sha256": "c5ceca636c36d6dea9666f5a19287a84e4ba280bb16946fa8bd3bfee545ae1de",
+    "instrumented_sha256": "d9abc256642b75c5252587be03ad8d682bfbe473680c3054588d5c792c1032ae"
+  },
+  {
+    "path": "src/evaluation/metrics.py",
+    "original_sha256": "eee039b64f160b5043e71f1084df5025f8c0db785f4366d5d337521f130c45d3",
+    "instrumented_sha256": "9272251e8443c1c3013bc98ecb18f6035e70c144afd1e1ac3732c76b0c5a5b61"
+  },
+  {
+    "path": "src/evaluation/release_metrics.py",
+    "original_sha256": "4e8c21217ec282aa4d2ea715c9c3a624235f9121320d7035cb2c5ee1c85d4e89",
+    "instrumented_sha256": "f5abaf1a2c89751f9259a826850f9af809b5e55e3ce9af5f90b011924da2be16"
+  }
+]

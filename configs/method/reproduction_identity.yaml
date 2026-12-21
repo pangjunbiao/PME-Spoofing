@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "mode": "EXACT_SELECTED_CHECKPOINT_REPLAY",
+  "selected_method": "REFINE_CORROBORATED_GUARD",
+  "historical_label": "M3_FULL",
+  "manuscript_names": "PME-GSD; DPME-CQSD in the earlier MD",
+  "selected_readout_seeds": [
+    17,
+    29,
+    43
+  ],
+  "fresh_training_run": false,
+  "source_training_recipe_alignment": "Original NumPy float64 short MLP restored for any explicitly requested later Learning run. Fresh variability records are retained.",
+  "no_performance_search_or_threshold_change": true,
+  "reference_payload_manifest_sha256": "632b28de83588a1d24e1f8d5bc93b2c0d13129d15c344c80c6bbaed1800e632e"
+}

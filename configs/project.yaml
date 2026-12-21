@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "project_name": "PME_GSD_GNSS",
+  "stage": "texcup_parameter_sensitivity",
+  "execution": {
+    "device": "auto",
+    "seed": 1729,
+    "deterministic_probe": true
+  },
+  "logging": {
+    "utc_offset_minutes": 480
+  },
+  "audit": {
+    "torch_probe_timeout_seconds": 90,
+    "nvidia_smi_timeout_seconds": 15,
+    "max_protected_entries": 200,
+    "max_source_files": 2000,
+    "max_source_file_bytes": 5242880
+  }
+}

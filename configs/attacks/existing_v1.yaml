@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "protocol_version": "1.0.0",
+    "seed": 20261126,
+    "onsets_per_role": 8,
+    "minimum_pre_onset_history_s": 120.0,
+    "scoring_horizons_s": [
+      60.0,
+      120.0,
+      180.0
+    ],
+    "plateau_rates_mps": [
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "directions_EN": {
+      "EAST": [
+        1.0,
+        0.0
+      ],
+      "WEST": [
+        -1.0,
+        0.0
+      ],
+      "NORTH": [
+        0.0,
+        1.0
+      ],
+      "SOUTH": [
+        0.0,
+        -1.0
+      ]
+    },
+    "families": [
+      "SMOOTH_RAMP",
+      "LINEAR_RAMP_CONTROL",
+      "SMOOTH_RATE_CHANGE"
+    ],
+    "ramp_up_s": 10.0,
+    "rate_change_start_s": 60.0,
+    "rate_change_transition_s": 20.0,
+    "rate_change_multiplier": 2.0,
+    "review_cases_per_role": 6,
+    "supplementary_review_sample_count": 3,
+    "maximum_input_IMU_endpoint_age_s": 0.02
+  },
+  "expected_cases": 1152,
+  "cases_per_role": 384,
+  "evaluation_cases": 768,
+  "error_budgets_m": [
+    5.0,
+    10.0
+  ],
+  "maximum_training_target_delay_seconds": 180.0,
+  "budget_deadline": "Continuous first crossing of added horizontal spoofing displacement; strict earlier alarm. This is not distance travelled."
+}

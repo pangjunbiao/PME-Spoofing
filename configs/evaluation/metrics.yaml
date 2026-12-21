@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "error_budgets_m": [
+    5,
+    10
+  ],
+  "budget_definition": "First emitted post-onset alarm strictly before continuous injected-displacement crossing; full available follow-up, not restricted to 180 seconds",
+  "delay_horizon_s": 180,
+  "delay_definition": "min(first post-onset delay,180); misses included at180",
+  "normal_exposure": "Unique original normal history per role; no attack-prefix duplication",
+  "ranking": "episode maximum of fixed-policy score before shared-holdoff mask; separately retain historical policy-conditioned score",
+  "independent_blind_test": false
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "stage_name": "PME-GSD and Frozen Reference Reproduction",
+  "accepted_parent": {
+    "run_id": "VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac",
+    "manifest_sha256": "89c686e061d3955be2485b5d146e1041a184be738a3e87de7f509bb4d18e5c87",
+    "package_manifest_sha256": "e7292e27a77e30ada8b604416f0e85e13fce586a8e34983d0f3867b27714bf71"
+  },
+  "payload_manifest_sha256": "632b28de83588a1d24e1f8d5bc93b2c0d13129d15c344c80c6bbaed1800e632e",
+  "inference": {
+    "mode": "FROZEN_REPLAY_ONLY",
+    "batch_streams": 24,
+    "required_cases": 1152,
+    "role_order": [
+      "DEVELOPMENT_FIT",
+      "DEVELOPMENT_VALIDATION",
+      "INSPECTED_CROSS_DAY_CHECK"
+    ]
+  },
+  "numeric_tolerance": {
+    "atol": 2e-05,
+    "rtol": 2e-05
+  },
+  "expected": {
+    "DEVELOPMENT_VALIDATION": {
+      "before5m": 154,
+      "before10m": 269,
+      "weak": 11,
+      "fast": 11,
+      "normal_alarms": 0
+    },
+    "INSPECTED_CROSS_DAY_CHECK": {
+      "before5m": 169,
+      "before10m": 236,
+      "weak": 18,
+      "fast": 10,
+      "normal_alarms": 0
+    }
+  },
+  "scope": "Recompute from reviewed operational streams; compare references only after inference. No training, baseline selection or blind-test claim."
+}

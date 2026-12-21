@@ -1,0 +1,55 @@
+{
+  "activity": "TEX-CUP Repeated-Fit Reliability and Supporting Controls",
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 2026120517,
+  "confidence_level": 0.95,
+  "normal_exposure": "Unique recording per role; copies across models/fits are not new independent exposure",
+  "scope": "Readout-fit variability with fixed upstream models; conditional onset-group resampling; supporting frozen controls",
+  "parents": {
+    "baselines": {
+      "run_id": "INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843",
+      "manifest_sha256": "347d0ff4107cd4babfe6676378d9693ec64ef1832f831684d5ac5ea72fca85a9",
+      "package_manifest_sha256": "3b5ec2ea6754f9d04be0cb156bd410d56e8e08ecf2da93e671c67a7d406dba5b"
+    },
+    "learning": {
+      "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T153746567402Z_43bf36",
+      "manifest_sha256": "fbc94272fda3b4696bc750b09419f5aeb9c0916647997cbd07a0f64116498f8e",
+      "package_manifest_sha256": "b88fa47e2bff74b984f65abfd44daf5a1dd6378c22ac7208dc6a4348c894385f"
+    },
+    "cost": {
+      "run_id": "TEX-CUP_COMPUTATIONAL_COST_AND_FOOTPRINT_20261204T222448394211Z_8669ba",
+      "manifest_sha256": "7269d18c34c2256276ed4519776b6454c3d975b097f3ec85a56c504580c8f177",
+      "package_manifest_sha256": "1d8b2303b033c1f46306e25e34d0ced5b7f9ab92e497f9fda88b0c01d1e31f19"
+    },
+    "ablations": {
+      "run_id": "TEX-CUP_CONTRIBUTION_ABLATIONS_20261203T101956106621Z_88156b",
+      "manifest_sha256": "f0b5042ba01ed720133aa3e81abef1977f94d1a29a5bed0bc223eedb41444fab",
+      "package_manifest_sha256": "2b1ed6f8d8d0dca40e946d98b0c7e0b84482cc5efd42c91867a8cc42a38c0fdc"
+    },
+    "backbone": {
+      "run_id": "TEX-CUP_EFFECT_ACROSS_BACKBONES_20261203T231349656421Z_22c74a",
+      "manifest_sha256": "dfd234bdc9da4b597c5ff6767af7198cb3a5051322a0921f77ac6aa93144a93e",
+      "package_manifest_sha256": "682918017de01243e398d9801f13411a4149dba2a70f68c95ea1bcba8d23ac8c"
+    },
+    "guards": {
+      "run_id": "TEX-CUP_GSD_TRADEOFF_AND_GUARD_MECHANISMS_20261203T133240796632Z_4251ee",
+      "manifest_sha256": "68ed8fcdc7bf49302281999199d063e82dde805a9e2b24fa8c882173183f55ef",
+      "package_manifest_sha256": "4a8dcefc189be64bfb028a5cc51bec010fa2a41f84d7484c79c63d3ceae0e21d"
+    },
+    "published": {
+      "run_id": "TEX-CUP_PUBLISHED_DETECTOR_COMPARISONS_20261204T055649615979Z_0bfa26",
+      "manifest_sha256": "18eafaaa06b8f2ead214c015d67340e42badca76abf861e81f31c3953326d8b4",
+      "package_manifest_sha256": "db9a7a72170b640bf70e14fa0972621ebedd3a4a395f4ef477ce22ba6b9b9139"
+    },
+    "robustness": {
+      "run_id": "TEX-CUP_ROBUSTNESS_AND_OPERATIONAL_EVIDENCE_20261205T001313764538Z_40578a",
+      "manifest_sha256": "30f6b8acd2560383607eef2f3a4ceda1ffb994584835ffc3483e32670ab3b614",
+      "package_manifest_sha256": "ac28181885ec85429c1ff077aadb27053b3cd46b47c5fb62540e7d54429862c7"
+    },
+    "foundation": {
+      "run_id": "VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac",
+      "manifest_sha256": "89c686e061d3955be2485b5d146e1041a184be738a3e87de7f509bb4d18e5c87",
+      "package_manifest_sha256": "e7292e27a77e30ada8b604416f0e85e13fce586a8e34983d0f3867b27714bf71"
+    }
+  }
+}

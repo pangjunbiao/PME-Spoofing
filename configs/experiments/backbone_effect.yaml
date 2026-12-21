@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "stage_name": "TEX-CUP Effect Across Backbones",
+  "stage_number": 12,
+  "dataset": "TEX_CUP_ONLY",
+  "training_run": true,
+  "search_run": false,
+  "batch_streams": 12,
+  "learning_parent": {
+    "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T153746567402Z_43bf36",
+    "manifest_sha256": "fbc94272fda3b4696bc750b09419f5aeb9c0916647997cbd07a0f64116498f8e",
+    "package_manifest_sha256": "b88fa47e2bff74b984f65abfd44daf5a1dd6378c22ac7208dc6a4348c894385f"
+  },
+  "roles": [
+    {
+      "role": "DEVELOPMENT_FIT",
+      "role_id": "day_2019_05_09__DEVELOPMENT_FIT"
+    },
+    {
+      "role": "DEVELOPMENT_VALIDATION",
+      "role_id": "day_2019_05_09__DEVELOPMENT_VALIDATION"
+    },
+    {
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "role_id": "day_2019_05_12__INSPECTED_CROSS_DAY_CHECK"
+    }
+  ],
+  "metrics": [
+    "before5m",
+    "before10m",
+    "detected_180s",
+    "normal_alarms",
+    "FA_per_hour",
+    "capped_mean_delay_180s"
+  ],
+  "retaining_all_cases_and_unfavorable_outcomes": true,
+  "gsd_parent": {
+    "run_id": "TEX-CUP_GSD_TRADEOFF_AND_GUARD_MECHANISMS_20261203T133240796632Z_4251ee",
+    "manifest_sha256": "68ed8fcdc7bf49302281999199d063e82dde805a9e2b24fa8c882173183f55ef",
+    "package_manifest_sha256": "4a8dcefc189be64bfb028a5cc51bec010fa2a41f84d7484c79c63d3ceae0e21d"
+  },
+  "ablation_parent": {
+    "run_id": "TEX-CUP_CONTRIBUTION_ABLATIONS_20261203T101956106621Z_88156b",
+    "manifest_sha256": "f0b5042ba01ed720133aa3e81abef1977f94d1a29a5bed0bc223eedb41444fab",
+    "package_manifest_sha256": "2b1ed6f8d8d0dca40e946d98b0c7e0b84482cc5efd42c91867a8cc42a38c0fdc"
+  },
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "backbones": [
+    "MLP",
+    "CFC"
+  ],
+  "scales": [
+    "ORDINARY",
+    "PROTECTED"
+  ],
+  "decisions": [
+    "STANDARD",
+    "GSD"
+  ],
+  "new_fits": 3,
+  "training_device": "cpu",
+  "long_cfc_width": 16,
+  "short_cfc_width": 23,
+  "scope": "Effects of scale protection and GSD within MLP and CfC readout families; short physical representation retained in every cell; both CfC paths replaced",
+  "expected_long_guard_cfc": 2.602685503969734,
+  "expected_short_guard_cfc": 2.5350993741668923,
+  "cfc_payload_sha256": "0e210919e6cdd8bac898a7a5a487e7de54eb05ec8580f8c89629ab7aa106f954"
+}

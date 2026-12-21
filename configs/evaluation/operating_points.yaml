@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "status": "REGISTERED_BEFORE_HELD_ATTACK_SCORING",
+  "primary_operating_point": "NORMAL_FIT_MAX_GUARD_WITH_NUMERICAL_MARGIN",
+  "PADS_and_Gaussian_control_normal_FIT_score_quantiles": [0.9, 0.95, 0.975, 0.99, 1.0],
+  "GSD_long_guard_multipliers": [0.5, 0.75, 1.0, 1.25, 1.5, 2.0],
+  "GSD_short_guard_and_support_cutoff": "Fixed at the accepted primary calibration for this declared long-guard sweep.",
+  "stateful_replay_required": true,
+  "PADS_feedback_rule": "Replay every operating point with its own native screening state. Never threshold a single feedback-conditioned trace to impersonate another policy.",
+  "GSD_state_rule": "Replay accumulation, resets, path waiting periods and shared reports at every long-guard setting.",
+  "final_selection_from_held_results": false,
+  "exposure": "Same unique original receiver time span for all methods; also disclose support coverage."
+}

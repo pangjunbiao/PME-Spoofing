@@ -1,0 +1,50 @@
+{
+  "version": "TEXCUP_READOUT_ARCHITECTURES_R2_V1",
+  "dataset": "TEX_CUP_ONLY",
+  "parameters": {
+    "tau_s": 30.0,
+    "kappa": 0.25,
+    "eta": 0.5,
+    "persistence_rows": 2
+  },
+  "protocol": "NORMAL_FIT_RECALIBRATED",
+  "neural_training": false,
+  "search_run": false,
+  "learning_parent": {
+    "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T153746567402Z_43bf36",
+    "manifest_sha256": "fbc94272fda3b4696bc750b09419f5aeb9c0916647997cbd07a0f64116498f8e",
+    "package_manifest_sha256": "b88fa47e2bff74b984f65abfd44daf5a1dd6378c22ac7208dc6a4348c894385f"
+  },
+  "backbone_parent": {
+    "run_id": "TEX-CUP_EFFECT_ACROSS_BACKBONES_20261203T231349656421Z_22c74a",
+    "manifest_sha256": "dfd234bdc9da4b597c5ff6767af7198cb3a5051322a0921f77ac6aa93144a93e",
+    "package_manifest_sha256": "682918017de01243e398d9801f13411a4149dba2a70f68c95ea1bcba8d23ac8c"
+  },
+  "roles": [
+    {
+      "role": "DEVELOPMENT_FIT",
+      "role_id": "day_2019_05_09__DEVELOPMENT_FIT"
+    },
+    {
+      "role": "DEVELOPMENT_VALIDATION",
+      "role_id": "day_2019_05_09__DEVELOPMENT_VALIDATION"
+    },
+    {
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "role_id": "day_2019_05_12__INSPECTED_CROSS_DAY_CHECK"
+    }
+  ],
+  "support_quantile": 0.9,
+  "accepted_r2_ablation": {
+    "run_id": "TEX-CUP_COMPONENT_ABLATIONS_R2_20261207T031116931147Z_caebbb",
+    "manifest_sha256": "1b2e2f26d0eb5837ddb8bf11260db628745c9506412e26217c10bf86dd5e1620",
+    "package_manifest_sha256": "c50ed066199182a0fcb8638141a00fa5c15aeb44f4934cfd78600ef7a9008b5e"
+  },
+  "main_cells": [
+    "MLP__ORDINARY__DIRECT",
+    "CFC__ORDINARY__DIRECT",
+    "CFC__PROTECTED__GSD",
+    "MLP__PROTECTED__GSD"
+  ],
+  "selection_history": "Fixed B after inspection of both dates; no new setting or architecture selection"
+}

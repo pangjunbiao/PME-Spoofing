@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "reuse_long_checkpoints": true,
+  "reuse_operational_representations": true,
+  "fit_short_readouts_again": true,
+  "source": {
+    "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T094443644865Z_8a9efa",
+    "manifest_sha256": "c679babddc56040cbbef789e96593175da014ad324b1ddc56ce9ac49596416aa",
+    "package_manifest_sha256": "bdcf1ceaa750d646089f7eef7f460d8b171fb5e04008b4882f97596149a032f4"
+  }
+}

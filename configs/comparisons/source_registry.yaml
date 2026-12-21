@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-02",
+  "PADS_O": {
+    "source": "https://nss.proj.kth.se/publications/fulltext/Journal_GNSS_Info_Oppo.pdf",
+    "DOI": "10.1109/JIOT.2025.3581443",
+    "core_code": "src/baselines/published/pads_core.py",
+    "equation_map": {
+      "5-6": "constrained_polynomial",
+      "7": "motion_prediction",
+      "10": "residual_prediction",
+      "12,15-16": "fuse_gaussians",
+      "17": "projection_log_score"
+    },
+    "status": "EQUATION_CORE_TESTED_FULL_ADAPTER_PENDING",
+    "not_reproduced": [
+      "Global orientation/velocity initialization adapter",
+      "GP kernel and hyperparameter protocol",
+      "Full LODA training with its parameter-selection rules",
+      "Algorithm 1 screening feedback under missing support"
+    ],
+    "reference_orientation_prohibited": true
+  },
+  "CECCATO_IMU_GLRT": {
+    "source": "https://www.research.unipd.it/handle/11577/3399691",
+    "DOI": "10.1109/TIFS.2021.3083414",
+    "status": "FULL_DERIVATION_AND_MAGNETOMETER_INPUT_NOT_VERIFIED",
+    "reproduction_enabled": false
+  },
+  "ROTHMAIER_METRIC_COMBINATION": {
+    "source": "https://github.com/stanford-gps-lab/spoofing-detection",
+    "DOI": "10.1109/TAES.2021.3082673",
+    "status": "ORIGINAL_RF_METRICS_NOT_IN_PVT_IMU_INTERFACE",
+    "reproduction_enabled": false,
+    "adaptation_rule": "Any empirical PME-metric implementation must be explicitly labelled adapted; no automatic transfer of a theoretical false-alert guarantee."
+  }
+}

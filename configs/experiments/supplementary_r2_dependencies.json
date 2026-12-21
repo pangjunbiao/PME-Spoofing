@@ -1,0 +1,47 @@
+{
+  "math_sources": {
+    "src/detection/gsd.py": "d9abc256642b75c5252587be03ad8d682bfbe473680c3054588d5c792c1032ae",
+    "src/experiments/policies.py": "e680f83d3b1ecbcfb0c78aa7505846683d8ecd3352865eb958c8b26071c0b844",
+    "src/experiments/texcup_ablations.py": "4fb4c3dc08fbb10dc9361c56d1ace7f6738b89b3207130812241b37681f3b615",
+    "src/experiments/texcup_release.py": "2cc0db59b7833419415383bd99a08c69ac92996ac8730a0095b1b37e7a98085c",
+    "src/experiments/gsd_controls.py": "07fd323dc5acbda230fb39ce53b37e2566dcad5100ae264de1dab54983e08533",
+    "src/experiments/backbone_effect.py": "8a898fa63090e887eab696d105f9917d42688794bef9533188844ccd315f0ec1",
+    "src/models/readouts.py": "5fae5080779401c1f6562c40761d24a84ce8f4baf17d6e38cf80c07ff41d090f",
+    "src/evaluation/metrics.py": "9272251e8443c1c3013bc98ecb18f6035e70c144afd1e1ac3732c76b0c5a5b61",
+    "src/evaluation/cohorts.py": "a4960fbba035851b3cac4829b3e84acd8d3d73842a52a6713b61c52535c1b580",
+    "src/evaluation/release_metrics.py": "f5abaf1a2c89751f9259a826850f9af809b5e55e3ce9af5f90b011924da2be16",
+    "src/data/attack_profiles.py": "005d925b6645d9953ee820f9021d4d001fdd063df33ce86e51526ea6b28268ac",
+    "src/baselines/neural.py": "8acb2d758b01e701f278d969a25e437b9e1c524eb87d2d55853d229e1e823aab",
+    "src/independent/io.py": "bf7c5f1efe67e3a130edbed9253844d2ba2bd5955ef6c638831c4da849e34ab9",
+    "src/training/calibrate.py": "009977e41acdac704a53d58b7e48ea8670870292445f2d96bdd6531c2f7e7c8a"
+  },
+  "reference": "Accepted source equations; ablation_r2_reference.py retains the joint-grid calibration/replay bodies unchanged",
+  "accepted_reference_source": {
+    "zip_file": "TEX-CUP_COMPONENT_ABLATIONS_R2_20261207T031116931147Z_caebbb_REVIEW.zip",
+    "path": "code_snapshot/src/experiments/ablation_r2_reference.py",
+    "sha256": "b495ba4b76ee8adb45453aff38d85bd3800f59290cb379b28e99f79b420ef8e5"
+  },
+  "known_diagnostic_source_bindings": [
+    {
+      "path": "src/evidence/pme.py",
+      "original_sha256": "44f6390e0464ae9a48bfe20e354e5e7d1bbee6ccde13ce2f5dc4080a6e065674",
+      "instrumented_sha256": "d7b8db20d1636b5de2e622a2303749f027affac446e734e88e15434bb710983f"
+    },
+    {
+      "path": "src/detection/gsd.py",
+      "original_sha256": "c5ceca636c36d6dea9666f5a19287a84e4ba280bb16946fa8bd3bfee545ae1de",
+      "instrumented_sha256": "d9abc256642b75c5252587be03ad8d682bfbe473680c3054588d5c792c1032ae"
+    },
+    {
+      "path": "src/evaluation/metrics.py",
+      "original_sha256": "eee039b64f160b5043e71f1084df5025f8c0db785f4366d5d337521f130c45d3",
+      "instrumented_sha256": "9272251e8443c1c3013bc98ecb18f6035e70c144afd1e1ac3732c76b0c5a5b61"
+    },
+    {
+      "path": "src/evaluation/release_metrics.py",
+      "original_sha256": "4e8c21217ec282aa4d2ea715c9c3a624235f9121320d7035cb2c5ee1c85d4e89",
+      "instrumented_sha256": "f5abaf1a2c89751f9259a826850f9af809b5e55e3ce9af5f90b011924da2be16"
+    }
+  ],
+  "compatibility_scope": "Only previously declared diagnostic instrumentation is accepted; all original complete-stream regressions remain mandatory."
+}

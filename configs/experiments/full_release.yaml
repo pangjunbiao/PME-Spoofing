@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "stage_number": 6,
+  "activity_name": "Registered Full Experiments and Results Release",
+  "accepted_comparator_parent": {
+    "run_id": "PUBLISHED_COMPARATORS_AND_EXTERNAL_READINESS_20261202T044546729270Z_fb4dbd",
+    "manifest_sha256": "17a69dd7d283296bec3c5fe930532c4d82b9a4c671278732021f4875b1b82818",
+    "package_manifest_sha256": "8960e3f5dd50eee9cd771b98bea22f478b76b890b1793710d0a45445fc4aff20"
+  },
+  "accepted_learning_parent": {
+    "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T153746567402Z_43bf36",
+    "manifest_sha256": "fbc94272fda3b4696bc750b09419f5aeb9c0916647997cbd07a0f64116498f8e",
+    "package_manifest_sha256": "b88fa47e2bff74b984f65abfd44daf5a1dd6378c22ac7208dc6a4348c894385f"
+  },
+  "representation_batch_streams": 16,
+  "PADS_workers": 4,
+  "PADS_chunk_cases": 8,
+  "resume_verified_chunks": true,
+  "weight_sensitivity_scales_m": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "GSD_long_guard_multipliers": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "primary_selection": "Original selected checkpoint seeds 17/29/43; no held-result selection. Other complete repetitions remain separately identified.",
+  "generate_figures": true,
+  "reference_error_required": true,
+  "reference_evaluation_scope": "Offline receiver-to-reference-point discrepancy; no trajectory/clock fit, no substitution as receiver input; unverified lever-arm compensation is not invented.",
+  "held_reference_filename": "UrbanNav_whampoa_raw.txt",
+  "held_reference_date": "20210521",
+  "suite_scope": "All declared TEX-CUP controls/repetitions plus fixed external PADS input adaptation, Gaussian fusion control, GSD ablations, common-evidence rules and registered operating/weight settings; excluded original methods remain explicitly excluded.",
+  "held_reference_sha256": "cb35bc9ebfb171147d290672a46b9d7426475501c922d84ae81edde92c3ba272",
+  "minimum_free_space_GiB": 3.5
+}

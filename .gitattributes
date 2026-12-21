@@ -1,0 +1,2 @@
+# Preserve the exact byte identities of the pinned runtime files.
+* -text

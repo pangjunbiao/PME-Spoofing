@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "paths": {
+    "data": "data",
+    "legacy_test": "test",
+    "verification_tests": "tests",
+    "models": "models",
+    "outputs": "outputs",
+    "logs": "logs"
+  },
+  "required_existing": ["data"]
+}

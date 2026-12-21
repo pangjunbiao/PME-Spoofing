@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "stage_name": "Verified Data and Causal IMU Foundation",
+  "locations": {
+    "benchmark": null,
+    "normal_foundation": null,
+    "raw_subset": "TEX_CUP_GNSS_IMU_2Days",
+    "frozen_evidence_zip": null
+  },
+  "identities": {
+    "benchmark_manifest_sha256": "6d1d1dd0778d70f33152b3eb52df60299c14d9b468ecf8ce9ce94d626c6b5a80",
+    "foundation_manifest_sha256": "5d09d8d92c742c347e44718173fe314bb0493d53c35ac1fbeb8989eb5e514214",
+    "raw_source_manifest_sha256": "a9700a30dfdf5bea4138cea639d2ef5efad89866ab7a19b545c090389b04b674",
+    "frozen_evidence_sha256": "af00a3e737108c3880e35d4ad1824fd5f11103006c8a687504d24562e7e51c86",
+    "force_model_sha256": "ed49ab7ac9f3271fea4e0cbf694d99d9597269e6c1f10d39e4b9c64c624944f2",
+    "context_model_sha256": "4611530ba3df9be4dc918c875b18b5113f5104a9220d304decd98a110f8c4457"
+  },
+  "required_role_rows": {
+    "DEVELOPMENT_FIT": 3392,
+    "DEVELOPMENT_VALIDATION": 1421,
+    "INSPECTED_CROSS_DAY_CHECK": 5181
+  },
+  "expected_native_rows": {
+    "day_2019_05_09": 500044,
+    "day_2019_05_12": 524709
+  },
+  "imu_hold_seconds": 0.02,
+  "horizons_seconds": [
+    1.0,
+    2.0,
+    5.0
+  ],
+  "factor_regression_tolerance": {
+    "atol": 2e-07,
+    "rtol": 1e-08
+  },
+  "receiver": "RTK_ONLY",
+  "refitting": false,
+  "read_only_sources": true,
+  "require_reviewed_setup": true
+}

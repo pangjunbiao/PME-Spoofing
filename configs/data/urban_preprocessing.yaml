@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "dataset": "UrbanNav",
+  "activity_name": "UrbanNav Preprocessing and Transfer Readiness",
+  "stage_number": 8,
+  "maximum_imu_age_s": 0.02,
+  "detector_scoring": false,
+  "held_reference_fitting": false,
+  "registered_case_file": "configs/attacks/urban_original_384.csv",
+  "registered_case_sha256": "1aae0168eb38bac826117002822568c7c29be58d92ae1c7e207c070b46bf1146",
+  "methodology_change": "External initialization adapter only: calibrate vertical-proxy admission from Medium normal data. Original 0.95 forward-constraint cutoff and original control context retained; no TEX-CUP or PME/GSD/neural code changes.",
+  "context_partition": "0-70% forest and force FIT; 70-85% context score calibration; 85-100% context CHECK. Boundaries use elapsed recording time.",
+  "position_policy": "Retain original receiver DGNSS positions and 1m declared numerical weight. No smoothing, RTK relabelling or reference trajectory substitution. Downstream normal score calibration remains a separate next activity.",
+  "comparison_policy": "Every future detector receives the same GNSS/IMU observations and case/time axis. Independent baselines do not receive PME/GSD features.",
+  "source_policy": "Pinned original hashes; recursive search only below data/external; identical duplicate files accepted; originals read-only.",
+  "reference_policy": "Only Medium reference is parsed. Deep reference is not opened in this activity.",
+  "attack_policy": "All 384 previous recipes and 8 onsets retained; proxy support never filters cases; 5m/10m continuous deadlines, 180s secondary detection horizon.",
+  "receiver_date_policy": "Fixed official acquisition date labels all checked GGA times, including the prefix before the first RMC. RMC dates are consistency checks, not future date backfills. Original registered attack UTC onsets are unchanged; indices may shift with retained prefix rows."
+}

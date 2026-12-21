@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "stage_name": "TEX-CUP Contribution Ablations",
+  "stage_number": 10,
+  "dataset": "TEX_CUP_ONLY",
+  "training_run": false,
+  "search_run": false,
+  "batch_streams": 24,
+  "learning_parent": {
+    "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T153746567402Z_43bf36",
+    "manifest_sha256": "fbc94272fda3b4696bc750b09419f5aeb9c0916647997cbd07a0f64116498f8e",
+    "package_manifest_sha256": "b88fa47e2bff74b984f65abfd44daf5a1dd6378c22ac7208dc6a4348c894385f"
+  },
+  "selected_parent": {
+    "run_id": "PME-GSD_AND_FROZEN_REFERENCE_REPRODUCTION_20261201T121309507683Z_817df7",
+    "manifest_sha256": "cd4070ec13aa61b1901c2b9f0516dbcf6eebb7faf21d6e6ff4453ea47285753d",
+    "package_manifest_sha256": "633d9d9b6b5e5c48a3bf51d1d82f39b7630027e7e018c0ed2d8069602bbea2fa"
+  },
+  "ablation_payload_manifest_sha256": "dd40dea9222d9c4ad0373b20962b1a55050995492239ea127bd3431123d8c6d4",
+  "roles": [
+    {
+      "role": "DEVELOPMENT_FIT",
+      "role_id": "day_2019_05_09__DEVELOPMENT_FIT"
+    },
+    {
+      "role": "DEVELOPMENT_VALIDATION",
+      "role_id": "day_2019_05_09__DEVELOPMENT_VALIDATION"
+    },
+    {
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "role_id": "day_2019_05_12__INSPECTED_CROSS_DAY_CHECK"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "PME_GSD_FULL",
+      "display": "Full PME-GSD",
+      "policy": "GSD",
+      "representation": "PROTECTED"
+    },
+    {
+      "name": "PME_ORDINARY_SCALE",
+      "display": "Ordinary residual scale",
+      "policy": "GSD",
+      "representation": "ORDINARY"
+    },
+    {
+      "name": "LONG_ONLY",
+      "display": "Long only",
+      "policy": "NO_SHORT",
+      "representation": "PROTECTED"
+    },
+    {
+      "name": "SHORT_ONLY",
+      "display": "Short only",
+      "policy": "NO_LONG",
+      "representation": "PROTECTED"
+    },
+    {
+      "name": "DIRECT_READOUT_DECISIONS",
+      "display": "Without GSD (direct decisions)",
+      "policy": "STANDARD",
+      "representation": "PROTECTED"
+    }
+  ],
+  "metrics": [
+    "before5m",
+    "before10m",
+    "detected_180s",
+    "normal_alarms",
+    "FA_per_hour",
+    "capped_mean_delay_180s"
+  ],
+  "retaining_all_cases_and_unfavorable_outcomes": true
+}

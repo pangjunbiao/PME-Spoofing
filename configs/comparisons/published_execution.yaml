@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "activity_name": "Published Comparator Calibration and Frozen External Suite",
+  "stage_number": 5,
+  "accepted_normal_parent": {
+    "run_id": "PUBLISHED_COMPARATORS_AND_EXTERNAL_READINESS_20261202T032635918736Z_cb40ab",
+    "manifest_sha256": "cdca75a3af21014fdc17b5ff662885c9f118f8e86e84eb48d1a3da2d8acba1aa",
+    "package_manifest_sha256": "2124548be41ada4914b6f78a7cb36aad25432ff8cefc22353f56ceff84ed5399",
+    "summary_sha256": "714f0f6d209daa2736f8950571a0549b852cb5d5f0016df49724635760ee4679"
+  },
+  "PADS_O": {
+    "id": "PADS_O_NATIVE_AHRS_INPUT_ADAPTED",
+    "display_name": "PADS-O (native-AHRS input adaptation)",
+    "source": "https://nss.proj.kth.se/publications/fulltext/Journal_GNSS_Info_Oppo.pdf",
+    "DOI": "10.1109/JIOT.2025.3581443",
+    "faithful_author_reproduction": false,
+    "input_scope": "Original receiver positions and independent onboard Xsens AHRS plus gyro/force factors. AHRS is an extra operational input relative to the proposed gyro/accelerometer-only method.",
+    "frame_calibration": "One proper rotation fitted from Medium normal-FIT reference orientations only; never held reference orientation.",
+    "velocity_input": "Backward differences of previously screened GNSS positions, as permitted when onboard velocity is absent.",
+    "settings": {
+      "window_s": 15.0,
+      "maximum_window_points": 15,
+      "polynomial_degree": 2,
+      "local_kernel_kappa": 1.0,
+      "endpoint_tolerance_quantile": 0.99,
+      "minimum_tolerance_m": 0.25,
+      "minimum_sigma_m": 0.05,
+      "minimum_residual_history": 5,
+      "motion_only_acceleration_sigma_mps2": 0.05,
+      "GP_length_grid_s": [
+        1.0,
+        5.0,
+        15.0,
+        30.0
+      ],
+      "GP_nugget_grid": [
+        0.05,
+        0.2
+      ],
+      "LODA_minimum_projections": 32,
+      "LODA_maximum_projections": 512,
+      "LODA_convergence_tolerance": 0.01,
+      "seed": 712,
+      "report_wait_s": 60.0,
+      "operating_score_quantiles": [
+        0.9,
+        0.95,
+        0.975,
+        0.99,
+        1.0
+      ]
+    },
+    "declared_implementation_choices": [
+      "Paper defaults w=15 and local kappa=1; quadratic polynomial is an explicit implementation choice.",
+      "Use a positive-definite squared-exponential GP covariance; select length/nugget inside normal FIT only.",
+      "GP amplitude is fitted from normal-FIT residuals; equation-10 variance is used in equation-11 confidence intervals.",
+      "LODA uses Birge-Rozenholc equi-width-bin selection and the 0.01 stabilization criterion, with disclosed finite ensemble bounds and density floor.",
+      "Current GNSS may enter the constrained polynomial, but no future point enters. Screening rejects raw GNSS and its residual/CI from future histories.",
+      "If accepted history becomes insufficient, use only the existing motion-state prediction and disclose the motion-only uncertainty rule.",
+      "The receiver/IMU point difference is not fitted using a reference trajectory; ordinary turn mismatch is included in the normal endpoint-tolerance calibration.",
+      "The original native screening decision is retained at every update. A common 60-s report wait affects emitted alarms only.",
+      "Normal-max guard and affine score normalization implement the shared low-false-alarm operating objective; score is not an attack probability.",
+      "Histogram membership snaps values to a stored bin edge only within 64 times float64 machine epsilon times max(1, absolute value, absolute edge). This fixed roundoff rule applies during fitting and monitoring; genuine outside-support values retain the density floor."
+    ]
+  },
+  "metric_fusion_control": {
+    "id": "GAUSSIAN_PME_METRIC_FUSION_CONTROL",
+    "display_name": "Gaussian metric-fusion control (adapted framework)",
+    "source": "https://github.com/stanford-gps-lab/spoofing-detection",
+    "DOI": "10.1109/TAES.2021.3082673",
+    "comparison_group": "MATCHED_EVIDENCE_CONTROL",
+    "metric_channels": [
+      "log1p(long PME evidence)",
+      "short centered physical mismatch",
+      "short protected physical mismatch"
+    ],
+    "covariance_ridge_fraction": 0.01,
+    "original_RF_method_reproduced": false,
+    "theoretical_false_alarm_guarantee": false
+  },
+  "original_methods_not_reproduced": [
+    {
+      "id": "CECCATO_IMU_GLRT",
+      "reason": "Full derivation/author implementation and the original magnetometer orientation interface are not verified; no substitute is labelled the original method."
+    },
+    {
+      "id": "ROTHMAIER_ORIGINAL_RF",
+      "reason": "Original RF metrics are absent. The separately named Gaussian PME control does not reproduce the original RF detector."
+    }
+  ],
+  "minimum_AHRS_receiver_support_fraction": 0.95,
+  "held_reference_reading": false,
+  "held_attack_scoring": false,
+  "normal_CHECK_used_for_selection": false,
+  "scope": "Freeze the feasible external comparison suite and explicit exclusions before registered attack scoring. No SOTA-superiority or original-method fidelity claim."
+}

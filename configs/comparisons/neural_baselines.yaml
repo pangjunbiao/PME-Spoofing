@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "kinds": [
+    "MLP_LONG",
+    "GRU_LONG",
+    "CFC_LONG"
+  ],
+  "input": "same13x7 protected long history",
+  "MLP_reuses_proposed_weights": true,
+  "published_detector_reproduction": false
+}

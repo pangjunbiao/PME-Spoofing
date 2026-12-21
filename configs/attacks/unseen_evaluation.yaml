@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "status": "REGISTERED_NOT_GENERATED_OR_SCORED",
+  "purpose": "Additional attack recipes on already inspected recordings; not a new independent driving dataset. Freeze before generation and keep out of FIT.",
+  "seed": 202612017,
+  "new_plateau_rates_mps": [
+    0.075,
+    0.15,
+    0.3
+  ],
+  "new_rise_durations_s": [
+    15.0,
+    30.0
+  ],
+  "direction_angles_EN_degrees": [
+    22.5,
+    67.5,
+    112.5,
+    157.5,
+    202.5,
+    247.5,
+    292.5,
+    337.5
+  ],
+  "family": "SMOOTH_RAMP",
+  "onset_selection": "Time/support-only eligible choices with at least 120 s prehistory and full 10 m follow-up; disjoint from existing onset groups. No outcome-based selection.",
+  "expected_cases": null,
+  "generation_requires_frozen_protocol_and_support_audit": true,
+  "model_selection_permitted": false
+}

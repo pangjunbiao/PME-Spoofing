@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "version": "TEXCUP_PUBLISHED_COMPARISON_REPAIR_V2",
+  "stage_number": 13,
+  "stage_name": "TEX-CUP Published Detector Comparisons",
+  "dataset": "TEX_CUP_ONLY",
+  "primary_methods": [
+    "PADS_ROLLING_MONITOR_ADAPTED",
+    "MM_VIDC_ORDER1_PVT_ADAPTED",
+    "MM_VIDC_ORDER2_PVT_ADAPTED",
+    "SENSOR_RANDOM_FOREST_CONTROL"
+  ],
+  "independent_paper_count": 2,
+  "faithful_author_reproductions": false,
+  "held_outcome_selection": false,
+  "neural_training": false,
+  "foundation_parent": {
+    "run_id": "VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac",
+    "manifest_sha256": "89c686e061d3955be2485b5d146e1041a184be738a3e87de7f509bb4d18e5c87",
+    "package_manifest_sha256": "e7292e27a77e30ada8b604416f0e85e13fce586a8e34983d0f3867b27714bf71"
+  },
+  "selected_parent": {
+    "run_id": "TEX-CUP_EFFECT_ACROSS_BACKBONES_20261203T231349656421Z_22c74a",
+    "manifest_sha256": "dfd234bdc9da4b597c5ff6767af7198cb3a5051322a0921f77ac6aa93144a93e",
+    "package_manifest_sha256": "682918017de01243e398d9801f13411a4149dba2a70f68c95ea1bcba8d23ac8c"
+  },
+  "physical": {
+    "maximum_imu_age_s": 0.02,
+    "maximum_GNSS_gap_s": 2.5,
+    "startup_s": 8.0,
+    "tilt_time_constant_s": 30.0,
+    "tilt_correction_max_gyro_radps": 0.03,
+    "GNSS_velocity_span_rows": 3,
+    "heading_min_speed_mps": 0.5,
+    "warmup_s": 30.0,
+    "windows_s": [
+      5.0,
+      15.0,
+      30.0,
+      60.0
+    ]
+  },
+  "mm_vidc": {
+    "window_arguments": {
+      "rows": 10,
+      "minimum_speed": 0.5
+    },
+    "covariance_shrinkage": 0.1
+  },
+  "pads": {
+    "window_s": 15.0,
+    "maximum_window_points": 15,
+    "polynomial_degree": 2,
+    "local_kernel_kappa": 1.0,
+    "minimum_sigma_m": 0.05,
+    "minimum_residual_history": 5,
+    "motion_only_acceleration_sigma_mps2": 0.05,
+    "heading_min_speed_mps": 0.5,
+    "GP_length_grid_s": [
+      5.0,
+      15.0
+    ],
+    "GP_nugget_grid": [
+      0.05,
+      0.2
+    ],
+    "LODA_minimum_projections": 32,
+    "LODA_maximum_projections": 256,
+    "LODA_convergence_tolerance": 0.01,
+    "seed": 712,
+    "report_wait_s": 60.0,
+    "maximum_accepted_anchor_age_s": 15.0
+  },
+  "guard_policy": "Primary: normal-FIT maximum plus fixed margin; all declared normal-only sensitivity thresholds retained; no evaluation-selected operating point",
+  "metrics": [
+    "before5m",
+    "before10m",
+    "detected_180s",
+    "normal_alarms",
+    "FA_per_hour",
+    "capped_mean_delay_180s"
+  ],
+  "forest": {
+    "history_rows": 13,
+    "trees": 96,
+    "maximum_depth": 10,
+    "minimum_leaf_rows": 8,
+    "maximum_positive_rows_per_case": 64,
+    "seed": 17029,
+    "jobs": 2,
+    "prediction_batch_rows": 32768
+  },
+  "guard_sensitivity_quantiles": [
+    0.9,
+    0.95,
+    0.975,
+    0.99,
+    1.0
+  ],
+  "scope": "Two published families with disclosed adaptations; one independent supervised forest control. No faithful SOTA reproduction or guaranteed superiority."
+}

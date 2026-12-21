@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "version": "URBANNAV_COMMON_PROTOCOL_EVALUATION_V1",
+  "stage_number": 9,
+  "activity_name": "UrbanNav Method and Independent Baseline Evaluation",
+  "accepted_preprocessing_parent": {
+    "run_id": "URBANNAV_PREPROCESSING_AND_TRANSFER_READINESS_20261203T082234717978Z_279857",
+    "manifest_sha256": "95f5df1366526cf39be698a79fcca65ac92804b54e3b9f82e0b3662fa0311b24",
+    "package_manifest_sha256": "1a936245cc229ba65cc4480a557821c07fdc5b8c5249c9c2cd0d4bab908a945f"
+  },
+  "accepted_baseline_parent": {
+    "run_id": "INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843",
+    "manifest_sha256": "347d0ff4107cd4babfe6676378d9693ec64ef1832f831684d5ac5ea72fca85a9",
+    "package_manifest_sha256": "3b5ec2ea6754f9d04be0cb156bd410d56e8e08ecf2da93e671c67a7d406dba5b"
+  },
+  "methods": [
+    "CUSUM",
+    "EWMA",
+    "SR",
+    "DIRECT",
+    "MLP",
+    "CFC",
+    "PME_GSD_SELECTED"
+  ],
+  "physical_fit_fraction": 0.7,
+  "normal_decision_calibration_fraction": 0.85,
+  "case_batch_size": 16,
+  "neural_training": false,
+  "parameter_or_checkpoint_search": false,
+  "held_reference_read": false,
+  "guard_policy": "Each detector uses the maximum supported normal-calibration score plus its fixed numerical margin. Proposed GSD uses the original every-restart accumulation-envelope rule. Final Medium 15% is diagnostic only.",
+  "weight_policy": "Frozen TEX-CUP MLP/CfC and PME-GSD weights; same seeds17/29/43. New normal-only physical/statistical calibration and guards use Medium only.",
+  "evaluation_policy": "All 384 registered saved Deep histories, original onsets, full 5m/10m follow-up, detection within180s, full-population delay with misses assigned180s, unique clean Deep exposure. No onset reset.",
+  "receiver_weight_scale_m": 1.0,
+  "primary_only": true,
+  "blind_test_claim": false,
+  "independent_baselines_receive_proposed_features": false,
+  "baseline_physical_policy": "The same independent navigation.py code and TEX-CUP-selected window/view/parameter/persistence. Fit mounting/gyro/force normal calibration on first70% of Medium; refit residual whiteners and neural guards on first85%. Keep frozen neural input scaler.",
+  "context_scope": "Use the accepted Stage8 proxy-admission adaptation. Do not refit it, force correction, forest or native IMU factors in this activity."
+}

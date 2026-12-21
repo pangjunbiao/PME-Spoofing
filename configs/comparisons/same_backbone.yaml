@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "representations": [
+    "PROTECTED_PHYSICAL",
+    "ORDINARY_MAGNITUDE"
+  ],
+  "policies": [
+    "STANDARD",
+    "GSD"
+  ],
+  "long_backbones": [
+    "MLP",
+    "CFC"
+  ],
+  "identical_weights_within_representation": true,
+  "matched_refitting_across_representations": true,
+  "transfer_scope": "long readout; short stays MLP"
+}

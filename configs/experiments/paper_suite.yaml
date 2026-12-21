@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "suite_id": "GNSS_OFFICIAL_EXPERIMENT_PME_GSD_V1",
+  "implemented_stages": [
+    "project_setup_and_run_records",
+    "verified_data_and_causal_imu_foundation",
+    "pme_gsd_and_frozen_reference_reproduction",
+    "learning_baselines_and_matched_controls",
+    "published_comparators_and_external_readiness",
+    "registered_full_experiments_and_results_release",
+    "independent_detector_comparisons",
+    "urbannav_preprocessing_and_transfer_readiness",
+    "urbannav_method_and_independent_baseline_evaluation",
+    "texcup_contribution_ablations",
+    "texcup_gsd_tradeoff_and_guard_mechanisms",
+    "texcup_effect_across_backbones",
+    "texcup_published_detector_comparisons",
+    "texcup_parameter_sensitivity"
+  ],
+  "stages": [
+    {
+      "id": "01",
+      "name": "Project Setup and Run Records",
+      "status": "REVIEWED_COMPLETE"
+    },
+    {
+      "id": "02",
+      "name": "Verified Data and Causal IMU Foundation",
+      "status": "EXECUTION_REVIEWED_COMPLETE_RESULTS_PRESERVED"
+    },
+    {
+      "id": "03",
+      "name": "PME-GSD and Frozen Reference Reproduction",
+      "status": "SELECTED_CHECKPOINT_REPRODUCTION_REVIEWED_COMPLETE"
+    },
+    {
+      "id": "04",
+      "name": "Learning, Baselines and Matched Controls",
+      "status": "RECIPE_ALIGNED_EXECUTION_INDEPENDENTLY_REVIEWED_COMPLETE"
+    },
+    {
+      "id": "05",
+      "name": "Published Comparators and External Readiness",
+      "status": "REVIEWED_FROZEN_EXTERNAL_PREPARATION_FB4DBD"
+    },
+    {
+      "id": "06",
+      "name": "Registered Full Experiments and Results Release",
+      "status": "IMPLEMENTED_EXECUTION_REQUIRES_REVIEW"
+    },
+    {
+      "id": "07",
+      "key": "independent_detector_comparisons",
+      "name": "Independent Detector Comparisons",
+      "scope": "Six independent baseline pipelines and counts-first comparisons; frozen proposed method preserved"
+    },
+    {
+      "id": "08",
+      "key": "urbannav_preprocessing_and_transfer_readiness",
+      "name": "UrbanNav Preprocessing and Transfer Readiness",
+      "scope": "Raw sensor preparation, Medium-only physical/context calibration and all 384 frozen Deep recipes; no detector scoring"
+    },
+    {
+      "id": "09",
+      "key": "urbannav_method_and_independent_baseline_evaluation",
+      "name": "UrbanNav Method and Independent Baseline Evaluation",
+      "scope": "Frozen proposed/independent detectors; Medium normal calibration only; all 384 accepted Deep histories"
+    },
+    {
+      "id": "10",
+      "key": "texcup_contribution_ablations",
+      "name": "TEX-CUP Contribution Ablations",
+      "scope": "Four registered component comparisons; selected full method unchanged; TEX-CUP only; no model search or training"
+    },
+    {
+      "id": "11",
+      "key": "texcup_gsd_tradeoff_and_guard_mechanisms",
+      "name": "TEX-CUP GSD Tradeoff and Guard Mechanisms",
+      "scope": "Frozen selected readouts;26 operating multipliers; two guard interventions; no neural fitting or external evaluation"
+    },
+    {
+      "id": "12",
+      "name": "TEX-CUP Effect Across Backbones",
+      "stage_key": "texcup_effect_across_backbones",
+      "status": "IMPLEMENTED",
+      "purpose": "Paired protected/ordinary scale and direct/GSD controls within both MLP and CfC readouts"
+    },
+    {
+      "id": "13",
+      "key": "texcup_published_detector_comparisons",
+      "name": "TEX-CUP Published Detector Comparisons",
+      "implemented": true,
+      "scope": "Two input-adapted published families; normal-FIT calibration; original results unchanged"
+    },
+    {
+      "id": "14",
+      "key": "texcup_parameter_sensitivity",
+      "name": "TEX-CUP Parameter Sensitivity",
+      "scope": "OAT sensitivity of four GSD parameters. PME representation, models, observations, attack recipes, reporting waits and neural guards stay fixed. No evaluation-selected winner."
+    }
+  ],
+  "scaffold": {
+    "archive_name": "GNSS_PROJECT_EMPTY_SCAFFOLD_V1.zip",
+    "archive_sha256": "c1ae3007fc91e12f56ed05f242ba884d7fba776aedddeb4677a35ae9b04d6787",
+    "expected_files": [
+      ".gitignore",
+      "LICENSE",
+      "README.md",
+      "configs/attacks/existing_v1.yaml",
+      "configs/attacks/unseen_evaluation.yaml",
+      "configs/comparisons/ablations.yaml",
+      "configs/comparisons/decision_rules.yaml",
+      "configs/comparisons/neural_baselines.yaml",
+      "configs/comparisons/published_methods.yaml",
+      "configs/comparisons/same_backbone.yaml",
+      "configs/data/external.yaml",
+      "configs/data/texcup.yaml",
+      "configs/evaluation/metrics.yaml",
+      "configs/evaluation/operating_points.yaml",
+      "configs/evaluation/runtime.yaml",
+      "configs/evaluation/sensitivity.yaml",
+      "configs/experiments/paper_suite.yaml",
+      "configs/method/frozen_reference.yaml",
+      "configs/method/pme_gsd.yaml",
+      "configs/paths.yaml",
+      "configs/project.yaml",
+      "configs/training.yaml",
+      "logs/project_runs.txt",
+      "main.py",
+      "outputs/RUN_ID/config_resolved.yaml",
+      "outputs/RUN_ID/environment.json",
+      "outputs/RUN_ID/run_log.txt",
+      "outputs/RUN_ID/run_manifest.json",
+      "pyproject.toml",
+      "requirements.lock",
+      "src/__init__.py",
+      "src/baselines/__init__.py",
+      "src/baselines/neural.py",
+      "src/baselines/published/__init__.py",
+      "src/baselines/published/imu_glrt.py",
+      "src/baselines/published/metric_combination.py",
+      "src/baselines/published/pads_o.py",
+      "src/baselines/sequential.py",
+      "src/config.py",
+      "src/contracts.py",
+      "src/data/__init__.py",
+      "src/data/external.py",
+      "src/data/operational_loader.py",
+      "src/data/prepare.py",
+      "src/data/texcup.py",
+      "src/detection/__init__.py",
+      "src/detection/alarm_events.py",
+      "src/detection/gsd.py",
+      "src/evaluation/__init__.py",
+      "src/evaluation/cohorts.py",
+      "src/evaluation/labels.py",
+      "src/evaluation/metrics.py",
+      "src/evaluation/reference_error.py",
+      "src/evaluation/runtime.py",
+      "src/evaluation/uncertainty.py",
+      "src/evidence/__init__.py",
+      "src/evidence/pme.py",
+      "src/evidence/short_physics.py",
+      "src/experiments/__init__.py",
+      "src/experiments/runner.py",
+      "src/experiments/specifications.py",
+      "src/imu/__init__.py",
+      "src/imu/calibration.py",
+      "src/imu/context.py",
+      "src/imu/factors.py",
+      "src/models/__init__.py",
+      "src/models/backbones.py",
+      "src/models/readouts.py",
+      "src/pipeline.py",
+      "src/reporting/__init__.py",
+      "src/reporting/figures.py",
+      "src/reporting/review_package.py",
+      "src/reporting/tables.py",
+      "src/training/__init__.py",
+      "src/training/calibrate.py",
+      "src/training/fit.py",
+      "src/training/targets.py",
+      "src/utils/__init__.py",
+      "src/utils/provenance.py",
+      "src/utils/reproducibility.py",
+      "src/utils/run_logging.py",
+      "tests/test_alarm_state_rules.py",
+      "tests/test_budget_and_delay_metrics.py",
+      "tests/test_causality_and_support.py",
+      "tests/test_frozen_replay.py",
+      "tests/test_information_boundary.py",
+      "tests/test_same_backbone_pairing.py",
+      "src/data/urban_preprocessing.py",
+      "configs/data/urban_preprocessing.yaml",
+      "configs/attacks/urban_original_384.csv",
+      "tests/test_urban_preprocessing.py",
+      "src/experiments/urban_common_evaluation.py",
+      "src/independent/external_transfer.py",
+      "configs/experiments/urban_common_evaluation.yaml",
+      "tests/test_urban_common_evaluation.py",
+      "src/experiments/texcup_ablations.py",
+      "configs/experiments/texcup_ablations.yaml",
+      "tests/test_texcup_ablations.py",
+      "src/experiments/gsd_controls.py",
+      "src/experiments/gsd_validation.py",
+      "configs/experiments/gsd_validation.yaml",
+      "tests/test_gsd_validation.py",
+      "src/experiments/backbone_effect.py",
+      "src/models/backbone_transfer.py",
+      "src/training/backbone_control.py",
+      "tests/test_backbone_effect.py",
+      "configs/experiments/backbone_effect.yaml",
+      "src/published_texcup/runner.py",
+      "tests/test_published_texcup.py",
+      "configs/experiments/published_texcup.yaml",
+      "configs/comparisons/texcup_published_sources.yaml"
+    ],
+    "stage_plan": "GNSS_IMPLEMENTATION_PLAN_6_STEPS_V1.md",
+    "stage_plan_sha256": "6852448511973a153419a051f9f1d6514cad2cc14d14f79cb5ba689dc2b0869b",
+    "paths_note": "Existing research test/ and data/ are preserved. New tests/ is the verification directory. outputs/RUN_ID/ is only a layout template."
+  },
+  "experiment_contract": {
+    "selected_method": "Causal IMU Factors -> Protected Motion Evidence (PME) -> Guarded Sequential Detection (GSD)",
+    "neural_readouts": "MLP; CfC is a comparison backbone, not part of the selected method",
+    "aim": "Demonstrate timely gradual-spoofing detection at comparable false-alarm cost through frozen, fair and reproducible experiments; no winning result is guaranteed.",
+    "primary_metrics": [
+      "Detection before 5 m of added spoofing displacement",
+      "False alarms per unique normal hour"
+    ],
+    "secondary_metrics": [
+      "Detection before 10 m with full budget follow-up",
+      "Capped detection delay including misses",
+      "Episode AUROC and F1 with declared cohorts and independent score streams",
+      "Processing latency and model size"
+    ],
+    "fit_roles": [
+      "DEVELOPMENT_FIT"
+    ],
+    "already_inspected_evaluation_roles": [
+      "DEVELOPMENT_VALIDATION",
+      "INSPECTED_CROSS_DAY_CHECK"
+    ],
+    "information_boundary": "Reference, attack onset, labels, injected offset and paired-clean data are offline-only. The project-setup schema smoke check is supplemented by actual loader and physical-support verification in Verified Data and Causal IMU Foundation.",
+    "F5_declared_span_scale_check": {
+      "status": "EXECUTED_IN_ACCEPTED_PARENTS_RECHECK_AT_RELEASE",
+      "purpose": "Check the PME scale-protection mechanism separately from detection performance.",
+      "design": "Compare a baseline window with a controlled declared-span perturbation B_prime = B + sum_j G_j K_j. Reuse the identical fixed design in both calculations.",
+      "hold_fixed": [
+        "IMU context",
+        "sensor timing and interval support",
+        "receiver quality",
+        "constraint geometry and row weights",
+        "N and all G_j drift-bank matrices",
+        "fitted calibration",
+        "residual divisor nu",
+        "context scale floor f_c"
+      ],
+      "save_before_and_after": [
+        "protected residual vector/operator product Pi_A B",
+        "protected residual cost J_perp",
+        "unfloored protected scale sqrt(J_perp / nu)",
+        "scale floor f_c",
+        "final protected scale max(f_c, sqrt(J_perp / nu))"
+      ],
+      "diagnostics": [
+        "absolute and relative changes",
+        "declared-span projection residual",
+        "fixed-design hash match",
+        "predeclared numerical tolerance, rank and conditioning diagnostics"
+      ],
+      "comparison_scales": [
+        "protected",
+        "ordinary residual",
+        "constant FIT"
+      ],
+      "reporting": "F5 mechanism figure and its plot-source measurements; numerical summary retained with the review records.",
+      "interpretation": "Invariance is conditional on a fixed design and represented drift. Floor-induced equality alone is not sufficient evidence. It does not imply invariance for every spoofing attack or guarantee detection.",
+      "implementation_stage": "PME-GSD and Frozen Reference Reproduction",
+      "full_experiment_reporting_stage": "Registered Full Experiments and Results Release"
+    },
+    "stage_naming": "Use the full registered stage names in console, logs, run identifiers and reports. Existing historical artifacts retain their original identifiers."
+  }
+}

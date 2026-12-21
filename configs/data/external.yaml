@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "dataset": "UrbanNav Hong Kong",
+  "official_source": "https://github.com/IPNL-POLYU/UrbanNavDataset",
+  "reference_as_operational_gnss": false,
+  "drives": [
+    {
+      "name": "UrbanNav-HK-Medium-Urban-1",
+      "role": "CALIBRATION_ONLY",
+      "directory": "data/external/UrbanNav-HK-Medium-Urban-1",
+      "downloads": {
+        "GNSS_RINEX": "https://www.dropbox.com/sh/2haoy68xekg95zl/AAAkcN4FwhFxkPY1lXsxbJrxa?dl=0",
+        "IMU_CSV": "https://www.dropbox.com/s/2rh1rs15ihpf63u/xsense_imu_medium_urban1.csv?dl=0",
+        "OFFLINE_REFERENCE": "https://www.dropbox.com/s/twsvwftucoytfpc/UrbanNav_TST_GT_raw.txt?dl=0",
+        "EXTRINSICS": "https://github.com/IPNL-POLYU/UrbanNavDataset/blob/master/UrbanNav-HK-Medium-Urban-1/extrinsic.yaml"
+      },
+      "imu_file": "xsense_imu_medium_urban1.csv",
+      "nmea_file": "UrbanNav-HK-Medium-Urban-1.ublox.f9p.splitter.nmea",
+      "extrinsic_marker": "20210517",
+      "pinned_input_sha256": {
+        "imu": "6a3e0ab0209e032296dc750a491e27a4919473c875c5ec8f2dcd1bd3d796537d",
+        "nmea": "71f8f45731cfddbe0d350881d42f156038aa94b6b5b8cd55e1dc30497b5686bf",
+        "extrinsics": "ab740437b6ede69f41196ca2e89eb99239714b8d1aec57463cfb0e7c9657c916"
+      }
+    },
+    {
+      "name": "UrbanNav-HK-Deep-Urban-1",
+      "role": "HELD_EVALUATION",
+      "directory": "data/external/UrbanNav-HK-Deep-Urban-1",
+      "downloads": {
+        "GNSS_RINEX": "https://www.dropbox.com/sh/7ox7718bzcjqtlf/AABH_Kjm65gHQ09K3antBRdua?dl=0",
+        "IMU_CSV": "https://www.dropbox.com/s/pet3up4vka61jop/xsense_imu_deep_urban1.csv?dl=0",
+        "OFFLINE_REFERENCE": "https://www.dropbox.com/s/ej2mkue2w3r36s2/UrbanNav_whampoa_raw.txt?dl=0",
+        "EXTRINSICS": "https://github.com/IPNL-POLYU/UrbanNavDataset/blob/master/UrbanNav-HK-Deep-Urban-1/extrinsic.yaml"
+      },
+      "imu_file": "xsense_imu_deep_urban1.csv",
+      "nmea_file": "UrbanNav-HK-Deep-Urban-1.ublox.f9p.splitter.nmea",
+      "extrinsic_marker": "20210521",
+      "pinned_input_sha256": {
+        "imu": "40ade891c52bdc0a262a92eae6d4b1376a5cee7d0b485fb729a51248737228f0",
+        "nmea": "bde29ec50f43f1d59a2f9c5c9bb09f27bd2544ffc433df99526345694494330a",
+        "extrinsics": "76b2e12056bb35b2d829fdbbc56e05f36cf30e1ce98eea3a5e73c7a27d8ec181"
+      }
+    }
+  ],
+  "transfer_recipe": {
+    "frozen": [
+      "MLP readout weights",
+      "method architecture",
+      "TEX-CUP results and seeds",
+      "Original TEX-CUP IMU predictor retained unchanged as a transfer control"
+    ],
+    "permitted_on_external_calibration_only": [
+      "Sensor units/axes and mounting calibration",
+      "Trusted startup angular-rate correction",
+      "Effective force correction using assigned calibration references only",
+      "Normal evidence centering/scales and floors",
+      "Normal quality scales and neural/accumulation guards",
+      "Refit the same 200-tree/depth-8/leaf-8 IMU-only context architecture using Medium-only normal reference-speed labels; preserve 0.95 cutoff and MLP weights"
+    ],
+    "forbidden": [
+      "Reference trajectory as receiver PVT",
+      "Held-drive reference labels for fitting",
+      "Held-result threshold/seed selection",
+      "Future-smoothed operational GNSS"
+    ],
+    "operational_GNSS_plan": "Inspect provided F9P splitter NMEA as original receiver candidate positions. Verify GGA quality and receiver provenance; retain RTK-only preference. If correction/RTK provenance is absent, forward-only RINEX processing requires additional navigation/base data. No reference trajectory substitution.",
+    "download_scope": "GNSS, Xsens IMU, reference and extrinsic metadata only; no camera or LiDAR package."
+  },
+  "raw_product_audit": "Read-only hashes, RINEX3 epoch/gap diagnostics and recognizable IMU CSV numeric checks. No reference numeric values are used and no RTK solution is claimed.",
+  "RTK_dependencies": {
+    "navigation_and_base_data": "https://github.com/IPNL-POLYU/UrbanNavDataset/blob/master/docs/GETTING_STARTED.md",
+    "known_receiver_issue": "https://github.com/IPNL-POLYU/UrbanNavDataset/issues/11",
+    "note": "Raw observation files are not an RTK PVT solution. Receiver, base/navigation data and forward-only solver execution must be verified before scoring."
+  },
+  "input_preparation": {
+    "maximum_imu_age_s": 0.05,
+    "maximum_gnss_interval_s": 2.5,
+    "minimum_endpoint_support_fraction": 0.95,
+    "required_eventual_receiver_mode": "RTK_ONLY_UNCHANGED_PENDING_PROVENANCE",
+    "receiver_family": "ublox.f9p.splitter",
+    "selection_reason": "Continuous Medium-Urban RINEX coverage and documented geodetic antenna; fixed for both drives before scoring. Not selected using detector accuracy.",
+    "timestamp_policy": "ROS header Unix ns; RMC explicit UTC date/time. Do not fit a clock offset from trajectories or use future samples.",
+    "note": "Extract original RMC candidate positions; inspect preceding GGA quality. Neither RTK operation nor physical frame conventions are auto-approved."
+  }
+}

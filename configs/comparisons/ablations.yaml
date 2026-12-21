@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "required": [
+    "NO_ACCUMULATION",
+    "NO_SHORT",
+    "NO_LONG",
+    "NO_LONG_ASSISTANCE",
+    "NO_PERSISTENCE",
+    "NO_QUALITY_MODULATION",
+    "NO_CORROBORATION",
+    "NO_CONTEXT_RELAXATION",
+    "ORDINARY_SCALE_ONLY",
+    "CONTEXT_FIXED_SCALE_ONLY",
+    "NO_SHORT_PHYSICS"
+  ],
+  "semantics": {
+    "NO_SHORT": "Remove short alarms and corroboration",
+    "NO_QUALITY_MODULATION": "eta1 with refitted normal accumulation guards; preserve quality readout features",
+    "NO_CORROBORATION": "Allow context relaxation without short corroboration",
+    "NO_CONTEXT_RELAXATION": "Always global guard",
+    "CONTEXT_FIXED_SCALE_ONLY": "Use context-specific frozen FIT floors; matched long readout fitting",
+    "NO_SHORT_PHYSICS": "Zero the5 added channels; same13-input short MLP architecture"
+  },
+  "retain_unfavorable": true
+}

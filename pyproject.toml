@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnss-pme-gsd"
+version = "0.1.0"
+description = "Staged, reproducible PME-GSD GNSS experiment project"
+requires-python = ">=3.8"
+dependencies = ["numpy>=1.24,<3"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src", "src.*"]
+exclude = ["test", "tests", "data", "outputs", "models", "logs"]

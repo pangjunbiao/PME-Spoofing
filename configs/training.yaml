@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "stage_name": "Learning, Baselines and Matched Controls",
+  "accepted_parent": {
+    "run_id": "PME-GSD_AND_FROZEN_REFERENCE_REPRODUCTION_20261201T121309507683Z_817df7",
+    "manifest_sha256": "cd4070ec13aa61b1901c2b9f0516dbcf6eebb7faf21d6e6ff4453ea47285753d",
+    "package_manifest_sha256": "633d9d9b6b5e5c48a3bf51d1d82f39b7630027e7e018c0ed2d8069602bbea2fa"
+  },
+  "seed_groups": [
+    [
+      101,
+      103,
+      107
+    ],
+    [
+      211,
+      223,
+      227
+    ],
+    [
+      307,
+      311,
+      313
+    ]
+  ],
+  "epochs": {
+    "MLP_LONG": 20,
+    "MLP_SHORT": 8,
+    "CFC_LONG": 20,
+    "GRU_LONG": 40
+  },
+  "widths": {
+    "MLP_LONG": 4,
+    "MLP_SHORT": 16,
+    "CFC_LONG": 16,
+    "GRU_LONG": 18
+  },
+  "learning_rates": {
+    "MLP_LONG": 0.003,
+    "MLP_SHORT": 0.001,
+    "CFC_LONG": 0.001,
+    "GRU_LONG": 0.003
+  },
+  "batch_sizes": {
+    "LONG": 128,
+    "SHORT": 256
+  },
+  "weight_decay": {
+    "LONG": 0.0001,
+    "SHORT": 0.001
+  },
+  "gradient_clip_norm": 1.0,
+  "minimum_updates_per_epoch": 8,
+  "prediction_batch_size": 2048,
+  "representation_batch_streams": 24,
+  "training_dtype": {
+    "LONG": "float32",
+    "SHORT": "float64"
+  },
+  "inference_dtype": "float64",
+  "inference_device": "cpu",
+  "target": "Supported outputs strictly after onset and before min(first5m,180s)",
+  "normal_population": "unique normal FIT history once",
+  "class_mass": [
+    0.5,
+    0.5
+  ],
+  "attack_weighting": "equal eligible-case mass",
+  "normalization": "first60percent normal FIT only",
+  "hyperparameter_source": "Original selected recipes; short NumPy initialization and float64 Adam restored. Fresh seed groups retained unchanged; no held-day selection.",
+  "backbone_transfer_scope": "CfC replaces the long readout only, retaining the MLP short readout",
+  "short_training_backend": "NUMPY_ORIGINAL_FLOAT64"
+}

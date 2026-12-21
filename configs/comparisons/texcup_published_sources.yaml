@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "scope": "Two published families with input adaptations, a separately named rolling PADS monitor, and one standard independent random-forest control. No faithful SOTA reproduction.",
+  "papers": [
+    {
+      "authors": "Wenjie Liu and Panos Papadimitratos",
+      "title": "GNSS Spoofing Detection Based on Opportunistic Position Information",
+      "venue": "IEEE Internet of Things Journal",
+      "year": 2025,
+      "doi": "10.1109/JIOT.2025.3581443",
+      "urls": [
+        "https://nss.proj.kth.se/publications/fulltext/Journal_GNSS_Info_Oppo.pdf",
+        "https://arxiv.org/abs/2506.12580"
+      ],
+      "variant": "PADS-O",
+      "code": "src/published_texcup/pads.py",
+      "faithful_author_reproduction": false,
+      "equation_map": {
+        "5-6": "Cached weighted polynomial endpoint with coordinatewise box clipping",
+        "7": "Motion prediction; checked GNSS fallback for missing onboard velocity",
+        "8-11": "Normal-FIT residual GP and constrained unbiased kriging variance",
+        "12": "Normalized temporal mean and squared-weight variance",
+        "17": "Sparse-projection LODA histogram anomaly score",
+        "Algorithm 1": "Rejected raw GNSS/residual/confidence estimates excluded from accepted histories"
+      },
+      "adaptations": [
+        "Six-axis tilt/gyro plus past accepted GNSS course replace independent orientation; no magnetometer or reference heading",
+        "GNSS position secants with interval-average to endpoint correction replace independent velocity",
+        "Quadratic degree, four normal-only GP choices and finite LODA ensemble cap are declared choices",
+        "No network positions; onboard-only PADS-O variant",
+        "Causal endpoint estimates retained at their output times; earlier estimates are not retrospectively refitted",
+        "Normal-FIT empirical threshold replaces source-specific guard calibration",
+        "60-s report waiting period affects emitted reports, not per-update screening",
+        "V2 screened variant stops producing evidence when its accepted position anchor is older than the declared 15-s window. It stays unavailable until an actual support-segment restart; no automatic trusted reacceptance.",
+        "V2 rolling-monitor variant keeps all past observations in its history, including flagged observations. This removes Algorithm 1 screening feedback, so it is named an adaptation/control rather than original PADS-O. It does not claim corrected navigation.",
+        "Screened and rolling variants share normal-FIT fitted components. Their distinct support and background alarms are always exported.",
+        "V2 uses the IMU interval that has already ended at the current timestamp in its prediction; V1 held the preceding interval acceleration. The receiver-level constant-interval acceleration approximation remains disclosed."
+      ]
+    },
+    {
+      "authors": "Yimin Ma, Mingquan Lu and Hong Li",
+      "title": "A GNSS/IMU Spoofing Detection Method Based on Motion Models for Vehicular Navigation",
+      "venue": "NAVIGATION",
+      "year": 2026,
+      "doi": "10.33012/navi.789",
+      "urls": [
+        "https://navi.ion.org/content/navi/73/1/navi.789.full.pdf"
+      ],
+      "variants": [
+        "First-MM (order 1)",
+        "Second-MM (order 2)"
+      ],
+      "code": "src/published_texcup/mm_vidc.py",
+      "faithful_author_reproduction": false,
+      "equation_map": {
+        "1-5": "Independent IMU motion reduction and matched GNSS/IMU interval-average increment residual",
+        "6": "Whitened full energy for conventional VIDC reference",
+        "10-14": "Actual-time polynomial design, GLS whitening and projection energy",
+        "8 and 16": "Normal-FIT empirical guard; no chi-square CFAR guarantee imported"
+      },
+      "adaptations": [
+        "Position-derived interval-average velocity replaces native GNSS velocity; matching IMU averaging is applied",
+        "Horizontal joint test replaces source illustrative single navigation axis",
+        "Ten increment rows retained: approximately 10 s at TEX-CUP 1 Hz, rather than the source 2-Hz/5-s field setting",
+        "Full normal-FIT covariance with fixed shrinkage and GLS handles correlated position differences; scalar iid source model is not assumed",
+        "A past position-course anchor initializes relative yaw for each window; low-speed windows retain a past moving anchor in the same support segment",
+        "Normal-FIT mean, covariance and guard stay fixed during replay; no attack-selected guard",
+        "60-s common report waiting period is an evaluation wrapper"
+      ]
+    }
+  ],
+  "shared_adapter": {
+    "code": [
+      "src/independent/navigation.py",
+      "src/published_texcup/motion.py"
+    ],
+    "calibration": "Normal-FIT GNSS/IMU only: mounting, fixed force correction and conventional lever arm; per-recording IMU-only startup tilt/gyro initialization",
+    "approximation": "Native samples are causally reduced to receiver intervals; interval tilt/yaw transport and midpoint acceleration do not exactly reproduce the source native high-rate attitude subsystem",
+    "proposed_modules_used": false
+  },
+  "exclusions": [
+    {
+      "method": "Ceccato IMU GLRT (TIFS 2021)",
+      "reason": "Full derivation/author implementation and original magnetometer interface not verified; no guessed original reproduction"
+    },
+    {
+      "method": "Carrier-phase, Doppler or RF-metric spoofing detectors",
+      "reason": "Required inputs absent or unchanged under this position-output-only attack protocol; not equivalent observations/attack"
+    },
+    {
+      "method": "Independent speedometer-based vehicle detectors",
+      "reason": "Wheel velocity unavailable; reference speed cannot be supplied at inference"
+    }
+  ],
+  "reporting": "Use published-method adaptations and independent control. Keep inactive results, all declared thresholds, expired-anchor support, and paired-normal background alarms visible. Do not select a threshold or source to force a win.",
+  "independent_control": {
+    "name": "Sensor random forest",
+    "published_SOTA_claim": false,
+    "architecture": "96 trees; maximum depth 10; minimum 8 leaf rows; sqrt feature subsampling; seed17029; no grid",
+    "inputs": "Independent navigation GNSS/IMU features, current values and trailing 13-row mean/std; no PME/GSD",
+    "training": "Unique normal FIT plus strictly early supported FIT attack examples; equal class mass and equal positive case mass",
+    "guard": "Supported unique normal-FIT score maximum plus numerical margin; no validation/cross-day selection"
+  },
+  "additional_source_screening": [
+    {
+      "paper": "Guizzaro, Formaggio and Tomasin: GNSS Spoofing Attack Detection By IMU Measurements Through A Neural Network",
+      "doi": "10.1109/NAVITEC53682.2022.9847562",
+      "url": "https://www.research.unipd.it/handle/11577/3472314",
+      "finding": "Closest GNSS/IMU neural velocity-discrepancy paper found. Full architecture and fitting derivation not available in the retrieved repository; not implemented from an abstract."
+    },
+    {
+      "paper": "Dasgupta et al.: A Sensor Fusion-Based GNSS Spoofing Attack Detection Framework for Autonomous Vehicles",
+      "doi": "10.1109/TITS.2022.3197817",
+      "url": "https://arxiv.org/abs/2108.08635",
+      "finding": "Author preprint requires speedometer and steering-angle channels. These are not available detector inputs in the current benchmark. No reference-speed substitution."
+    },
+    {
+      "paper": "Dasgupta, Shakib and Rahman: Experimental Validation of Sensor Fusion-based GNSS Spoofing Attack Detection Framework for Autonomous Vehicles",
+      "url": "https://arxiv.org/abs/2401.01304",
+      "finding": "Author paper uses speedometer/velocity input in the displacement branch. Full framework is not input-matched."
+    },
+    {
+      "paper": "Velocity Consistency Checking Based GNSS Spoofing Detection Method for Vehicles",
+      "doi": "10.1109/TVT.2023.3321522",
+      "finding": "Requires raw Doppler/conventional pseudorange-aided velocity relationships, not solely the changed PVT position output in this attack protocol."
+    },
+    {
+      "paper": "GNSS Spoofing Detection Under Missing Sensor Data: A Robust Learning Framework",
+      "doi": "10.1109/TITS.2026.3660121",
+      "finding": "Potentially relevant newer learning framework; no verified full derivation/author code retrieved. Excluded rather than inventing a reproduction."
+    }
+  ]
+}

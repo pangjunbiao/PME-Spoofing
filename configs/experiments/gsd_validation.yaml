@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "stage_name": "TEX-CUP GSD Tradeoff and Guard Mechanisms",
+  "stage_number": 11,
+  "dataset": "TEX_CUP_ONLY",
+  "neural_training": false,
+  "backbone_experiment": false,
+  "independent_blind_test": false,
+  "operating_multipliers": [
+    0.125,
+    0.1767766952966369,
+    0.25,
+    0.3535533905932738,
+    0.5,
+    0.6,
+    0.7,
+    0.7071067811865476,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.4142135623730951,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.8284271247461903,
+    4.0,
+    5.656854249492381,
+    8.0
+  ],
+  "normal_FIT_alarm_budgets": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "primary_multiplier": 1.0,
+  "report_waiting_s": 60.0,
+  "corroboration_threshold": "Original fixed normalized-short support cutoff; not rescaled with alarm multiplier",
+  "selection": "Smallest declared multiplier satisfying each unique normal-FIT alarm-count budget; no held outcome used",
+  "ablation_parent": {
+    "run_id": "TEX-CUP_CONTRIBUTION_ABLATIONS_20261203T101956106621Z_88156b",
+    "manifest_sha256": "f0b5042ba01ed720133aa3e81abef1977f94d1a29a5bed0bc223eedb41444fab",
+    "package_manifest_sha256": "2b1ed6f8d8d0dca40e946d98b0c7e0b84482cc5efd42c91867a8cc42a38c0fdc"
+  },
+  "learning_parent": {
+    "run_id": "LEARNING_BASELINES_AND_MATCHED_CONTROLS_20261201T153746567402Z_43bf36",
+    "manifest_sha256": "fbc94272fda3b4696bc750b09419f5aeb9c0916647997cbd07a0f64116498f8e",
+    "package_manifest_sha256": "b88fa47e2bff74b984f65abfd44daf5a1dd6378c22ac7208dc6a4348c894385f"
+  },
+  "selected_parent": {
+    "run_id": "PME-GSD_AND_FROZEN_REFERENCE_REPRODUCTION_20261201T121309507683Z_817df7",
+    "manifest_sha256": "cd4070ec13aa61b1901c2b9f0516dbcf6eebb7faf21d6e6ff4453ea47285753d",
+    "package_manifest_sha256": "633d9d9b6b5e5c48a3bf51d1d82f39b7630027e7e018c0ed2d8069602bbea2fa"
+  },
+  "evaluation_roles": [
+    {
+      "role": "DEVELOPMENT_VALIDATION",
+      "role_id": "day_2019_05_09__DEVELOPMENT_VALIDATION"
+    },
+    {
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "role_id": "day_2019_05_12__INSPECTED_CROSS_DAY_CHECK"
+    }
+  ],
+  "fit_role": {
+    "role": "DEVELOPMENT_FIT",
+    "role_id": "day_2019_05_09__DEVELOPMENT_FIT"
+  },
+  "diagnostic_stream_indices": [
+    0,
+    1,
+    2
+  ]
+}
