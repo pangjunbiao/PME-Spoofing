@@ -1,4 +1,4 @@
-# PME-GSD: GNSS spoofing detection
+# PME: GNSS spoofing detection
 
 Research implementation of protected motion evidence (PME) and guarded sequential decisions (GSD) for detecting gradual GNSS spoofing before excessive positioning error develops.
 
