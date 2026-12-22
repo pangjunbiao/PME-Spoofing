@@ -29,6 +29,3 @@ $Run = Join-Path $env:TEMP ('PMEGSD_s8_' + (Get-Date -Format 'yyyyMMdd_HHmmss_ff
 python reproduction/s8/reproduce_s8.py --repo . --assets "$Assets" --verification "$Verification" --s8-verification "$Extra" --work-root "$Run" --deny-root "$Source"
 ```
 
-The work root must be new, outside the input trees and repository. Allocate at least several GiB of free disk space. The runner verifies and materializes the pinned release and additional reference layer, uses fresh CPU inference from native IMU and prepared GNSS, and creates a new benchmark module only in the detached runtime. No re-training or tuning is performed. The 12 verification traces are regression targets, not timed predictor inputs.
-
-Acceptance: S8_FINAL_B_REPLAY_PASSED, 14 fresh workers, 42 timing samples, required invariants matched, and exact final-B alarm/support regressions. Review the run's S8_PORTABLE_SUMMARY.json and the new benchmark review archive under the work root. Numerical invariants are verified; timing and memory are hardware/run-dependent and need not equal the recorded table. Run on an idle machine for more stable timing. The existing seven-suite all command does not invoke this separate S8 replay. The old main.py --computational-cost path is a historical benchmark engine and is not the final S8 command.
