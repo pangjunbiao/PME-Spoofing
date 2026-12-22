@@ -134,3 +134,8 @@ The recorded all-suite detached run took about 33 minutes on the original Window
 The experiment engines create their own uniquely named result folders, tables, CSVs, logs and, where implemented, figure PDFs. Consult each manifest and comparison/audit JSON. The summary checks metric/trace agreement, not pixel-identical figure rendering. An exit code alone is not the acceptance criterion. A missing asset or changed hash must be investigated, not bypassed. Retain result folders outside Git.
 
 Run in the existing validated environment for the most direct reproduction. Fresh dependency installation and complete raw-data reconstruction/retraining are separate, unverified tasks; the historical assets are needed for the registered replay and checks. The portable runner can diagnose Python-level reads into old project roots via optional `--deny-root` arguments, but it is not a filesystem sandbox.
+
+
+## Supplementary S8 CPU cost
+
+Run the separate final-B benchmark using [S8_COMPUTATIONAL_COST.md](S8_COMPUTATIONAL_COST.md). The existing seven-suite command is unchanged.

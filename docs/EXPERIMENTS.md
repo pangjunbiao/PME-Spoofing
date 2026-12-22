@@ -26,3 +26,8 @@ within 180 s, 9 normal alarms, 21.07 FA/h and 28.58 s capped delay.
 The new work root has `w/` (materialized runtime) and `r/` (experiment outputs).
 The seven suite directories under `r/` are `c,d,e,f,g,u,v`, in the same order as
 the table. 
+
+
+## Supplementary S8 CPU cost
+
+The separate [final-B S8 benchmark](S8_COMPUTATIONAL_COST.md) runs seven detectors on two normal histories with three fresh repetitions each (42 measurements), checks numerical regressions, and reports amortized CPU cost and stored footprint.

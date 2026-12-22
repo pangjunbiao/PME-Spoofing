@@ -70,3 +70,8 @@ C:\PMEGSD_verification\     authorized verification files (preserve all relative
 ```
 
 Do not copy assets into Git or rename individual manifest files. Provide the actual locations when running the CLI; see [REPRODUCE.md](REPRODUCE.md). The runner verifies both input layers and materializes a separate runtime. If the required assets cannot lawfully be shared, the full replay will be unavailable to that reader until authorized access or independently validated reconstruction is provided. This limitation must be stated in the paper's code/data availability statement.
+
+
+## Additional S8 verification layer
+
+The final-B CPU benchmark requires 12 additional authorized prepared traces, not distributed in this repository. See [S8_COMPUTATIONAL_COST.md](S8_COMPUTATIONAL_COST.md) for the exact manifest and layer preparation command.

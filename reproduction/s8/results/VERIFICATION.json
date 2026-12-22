@@ -1,0 +1,156 @@
+{
+  "run": {
+    "run_id": "TEX-CUP_FINAL_B_CPU_COST_20261222T055052827405Z_df764e",
+    "activity": "TEX-CUP Final B (r=2) Computational Cost and Footprint",
+    "repeats": 3,
+    "scope": "Complete normal-history numerical replay from native IMU and prepared GNSS to emitted decisions; one history per batch; CPU, one BLAS/PyTorch thread. Input decoding, model loading, verification, fitting and output writing are excluded. Amortized milliseconds per GNSS epoch are throughput cost, not online-update latency. Peak process working set includes interpreter/framework and whole-history arrays; it is not bounded streaming-state RAM. Normal histories only; no worst-case claim.",
+    "started_utc": "2026-12-22T05:50:52.827405+00:00",
+    "fitting_run": false,
+    "status": "COMPLETED_REQUIRES_REVIEW",
+    "exit_code": 0,
+    "workers": 14,
+    "regression_passed": true,
+    "reused_workers": 0,
+    "new_workers": 14,
+    "ended_utc": "2026-12-22T05:59:09.054480+00:00"
+  },
+  "environment": {
+    "python": "3.8.19 (default, Mar 20 2024, 19:55:45) [MSC v.1916 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "CPU": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "logical_CPUs": 20,
+    "versions": {
+      "numpy": "1.24.4",
+      "torch": "1.13.0+cu117",
+      "ncps": "1.0.1"
+    },
+    "device": "CPU",
+    "torch_threads": 1,
+    "BLAS_threads": 1,
+    "scope": "Complete normal-history numerical replay from native IMU and prepared GNSS to emitted decisions; one history per batch; CPU, one BLAS/PyTorch thread. Input decoding, model loading, verification, fitting and output writing are excluded. Amortized milliseconds per GNSS epoch are throughput cost, not online-update latency. Peak process working set includes interpreter/framework and whole-history arrays; it is not bounded streaming-state RAM. Normal histories only; no worst-case claim."
+  },
+  "configuration": {
+    "tau_s": 30.0,
+    "kappa": 0.25,
+    "eta": 0.5,
+    "persistence_rows": 2
+  },
+  "engine_sha256": "101980db2072dc550fabb80428939c9624c466019083934949b12d1d834a72e4",
+  "review_archive_sha256": "0ea7f316ed982fbae579d47247ae7ad3831fc3aa790066609749af8bfc801d44",
+  "review_members_verified": 45,
+  "worker_checks": [
+    {
+      "method": "DIRECT",
+      "role": "DEVELOPMENT_VALIDATION",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "DIRECT",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 4,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "CUSUM",
+      "role": "DEVELOPMENT_VALIDATION",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "CUSUM",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 1,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "EWMA",
+      "role": "DEVELOPMENT_VALIDATION",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "EWMA",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 7,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "SR",
+      "role": "DEVELOPMENT_VALIDATION",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "SR",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 1,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "MLP",
+      "role": "DEVELOPMENT_VALIDATION",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "MLP",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "regressions": 4,
+      "passed": true,
+      "normal_alarms": 5,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "CFC",
+      "role": "DEVELOPMENT_VALIDATION",
+      "regressions": 6,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "CFC",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "regressions": 6,
+      "passed": true,
+      "normal_alarms": 9,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "PME_GSD",
+      "role": "DEVELOPMENT_VALIDATION",
+      "regressions": 21,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    },
+    {
+      "method": "PME_GSD",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "regressions": 21,
+      "passed": true,
+      "normal_alarms": 0,
+      "fresh_repetitions": 3
+    }
+  ],
+  "private_input_files_distributed": false
+}

@@ -1,0 +1,437 @@
+{
+  "schema": 1,
+  "historical_run": "TEX-CUP_COMPUTATIONAL_COST_AND_FOOTPRINT_20261204T222448394211Z_8669ba",
+  "historical_archive_sha256": "9937cca7581ca96f3a15bc59350b67afecf82bce224bbcf82d9522b56f5f01f1",
+  "pins": {
+    "main.py": "b383bd0df94cc0ad570e51ebbe374066938031c2a4ea4a5349981c8b40254479",
+    "materialize_runtime.py": "4ebb4a9688a8c732e16d70c84b1edca49d309a7714de0e63fc909db25ea147c4",
+    "reproduce.py": "296b9f3d1f16c601efc9001a3478138653ff9469e8367d8a3c759f5eaa4d073b",
+    "runtime_manifest.json": "b615016959b2c1739a1774f34e4d097f480ae54e559b142e2faef3a950545790",
+    "src/experiments/computational_cost.py": "62444c7adecc457f4e7220045796d0e16f04e80a1c1891445790811c96ed9ef4",
+    "tests/test_computational_cost.py": "79d8c3f706c78820e77028c70ecfb45195fe96d33bf1a7cd5bb919df8348db8a",
+    "verification_manifest.json": "aa254f7070e909e07705e655f98d76de1538ac1fec40e5f28437fefde74ee541",
+    "src/imu/factors.py": "abf372f917213c9b637916393522777fd4cdf9b0851da77a82674737010e10a8",
+    "src/imu/context.py": "726280edfbc25dda94c418d131002d720aa6e4f09519669e94f11106501c95c2",
+    "src/data/operational_loader.py": "8ea5072a88d106c166b33381e95eb7c4c35919cd709ed42eb7a60a24b4fd7412",
+    "src/evidence/pme.py": "d7b8db20d1636b5de2e622a2303749f027affac446e734e88e15434bb710983f",
+    "src/evidence/short_physics.py": "3b016d971d7cd3e5e5baae62a82afe1e1e4bbcbf7942f5b585e229491ae7191e",
+    "src/models/readouts.py": "5fae5080779401c1f6562c40761d24a84ce8f4baf17d6e38cf80c07ff41d090f",
+    "src/detection/gsd.py": "d9abc256642b75c5252587be03ad8d682bfbe473680c3054588d5c792c1032ae",
+    "src/independent/navigation.py": "04eb8906c657946dcb4cf1ea454843540435cc90650eee901e36a53a3906274e",
+    "src/independent/statistics.py": "3f81c5051602be0b7cdc305af0cfc0c46d963339e47546c611cb1d2d124a8bff",
+    "src/independent/networks.py": "2435bfd353674aafe0b976af2cbdd7ab7b41370706804e57080b74e41a4b335d",
+    "src/independent/io.py": "bf7c5f1efe67e3a130edbed9253844d2ba2bd5955ef6c638831c4da849e34ab9",
+    "src/training/calibrate.py": "009977e41acdac704a53d58b7e48ea8670870292445f2d96bdd6531c2f7e7c8a",
+    "src/experiments/backbone_r2_reference.py": "b495ba4b76ee8adb45453aff38d85bd3800f59290cb379b28e99f79b420ef8e5",
+    "src/experiments/backbone_r2.py": "5f961313222aa9646ddfae090904cf0806ab01b0296d7dd8c13716e43af78337",
+    "src/experiments/gsd_controls.py": "07fd323dc5acbda230fb39ce53b37e2566dcad5100ae264de1dab54983e08533",
+    "src/experiments/policies.py": "e680f83d3b1ecbcfb0c78aa7505846683d8ecd3352865eb958c8b26071c0b844",
+    "configs/experiments/backbone_r2.json": "0291ffb5e7da337346d531a1bcf0d890fdc1775232759f9373512c57314fc5a0"
+  },
+  "required_bindings": [
+    {
+      "path": "data/benchmarks/TEXCUP_PVT_ATTACK_DATASET_V1_20261125T224301_463253Z_d60004/common/IMU/day_2019_05_09/IMU_native.npz",
+      "sha256": "b9eb82c608730326fc501ae3fe58f1e9fcd16edff2478f2310feb77a4db8ff1c"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/run_manifest.json",
+      "sha256": "89c686e061d3955be2485b5d146e1041a184be738a3e87de7f509bb4d18e5c87"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/review/package_manifest.json",
+      "sha256": "e7292e27a77e30ada8b604416f0e85e13fce586a8e34983d0f3867b27714bf71"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/role_support.csv",
+      "sha256": "1dd63edfa60d7c36f4cefb6ef583dd4fc186a548989918d16fc4ed124dc7832d"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/operational/RTK/normal/day_2019_05_09__DEVELOPMENT_VALIDATION.npz",
+      "sha256": "2928e0944250486629d8e1e4da9af856d2d53da9ed9a4da1e2bf1043d4bb69f4"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/audit/source_locations.json",
+      "sha256": "fa0681cfac7b8c28592200bac7fdb77232aa841d810ddc2b4446ebee06e408f6"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/audit/benchmark_source_files.csv",
+      "sha256": "76e780531a8d2fe274d8fc3919fbd5d28957a977499441afc456ccd30d3aa9b7"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/run_manifest.json",
+      "sha256": "e0839337ad2763964b85e51b6aae4cd715e9c50a2a34c2fcbf1fd5110c74a657"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/review/package_manifest.json",
+      "sha256": "31b1d1c2852e161452ee0f0f6a6227c464d8d150aed365a724fad15227056235"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/calibration/PHYSICAL_CALIBRATION.json",
+      "sha256": "d8f721eb98fa3f8f2d2d2c6cc65c5cf47eb2eddeb10592395408c44756e3686d"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/DIRECT/DEVELOPMENT.npz",
+      "sha256": "e2b26b041f0d710c5f35eb179a9b1a9956f5f81a0fca238e2aac0b0b194c9d94"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/run_manifest.json",
+      "sha256": "347d0ff4107cd4babfe6676378d9693ec64ef1832f831684d5ac5ea72fca85a9"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/review/package_manifest.json",
+      "sha256": "3b5ec2ea6754f9d04be0cb156bd410d56e8e08ecf2da93e671c67a7d406dba5b"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/calibration/BASELINE_CALIBRATION.json",
+      "sha256": "202eb2f1d91e833387db48327c59238579ddada5261c68de7684094e2ce39abd"
+    },
+    {
+      "path": "data/benchmarks/TEXCUP_PVT_ATTACK_DATASET_V1_20261125T224301_463253Z_d60004/common/IMU/day_2019_05_12/IMU_native.npz",
+      "sha256": "84a59d2b798448af719110b99f1dc16da75b466e4ce32cdded426a0b9332ee36"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/operational/RTK/normal/day_2019_05_12__INSPECTED_CROSS_DAY_CHECK.npz",
+      "sha256": "95503ee2a780d0811b7584b01d0bdd33921b941c5ddaf4143b5d6791d4bc6b3e"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/DIRECT/CROSS_DAY.npz",
+      "sha256": "4549b1edfcc27a2ecd0e928a5fb33cab7c3e82eccc814d681ed8ab3f7c9912f7"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/CUSUM/DEVELOPMENT.npz",
+      "sha256": "6502a757e7c0350562b4923727a3ac8d5196bcfef2b89f3fd45f02f3c9c292c1"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/CUSUM/CROSS_DAY.npz",
+      "sha256": "9add9c0a20de0d21478e6d02fdb151c45e7b757d07c05a80aa28188763fa046e"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/EWMA/DEVELOPMENT.npz",
+      "sha256": "2aebb7dc370bf249c57a7b154e2509039965a671e72ef816890d8a472128130c"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/EWMA/CROSS_DAY.npz",
+      "sha256": "05e97d0fe40effdcf3f2c5940601eff2eb4f2dce9a2638646776df56328e86ae"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/SR/DEVELOPMENT.npz",
+      "sha256": "a4278dd2ec53c90b93a1c04c7b3d139a219c587458224bc4adc3453fd9aad7fe"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/SR/CROSS_DAY.npz",
+      "sha256": "4295dba01d8deef3d9aec4c656b83d490c50bacb4d88a48f6a1ac2e1f61459b1"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/protocol/FROZEN_BEFORE_CROSS_DAY.json",
+      "sha256": "783729935a4e995c8e006b422a672891ed4061afe9fbbafef6042ddbec4f64ba"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/calibration/NEURAL_TRAINING_SCALER.json",
+      "sha256": "32d45ad18476a153593c931e8b21c2a72661ecba588875a282f14fb07ca91f1b"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/baselines/models/MLP/MLP_seed17.npz",
+      "sha256": "1e676bfd9972534f43958927f5fc2fa9630d399510add2bc7c0ee7b483864554"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/baselines/models/MLP/MLP_seed29.npz",
+      "sha256": "da0096ef70874563df887ab9a93d3e29285444b32e505ef788954524a91291a6"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/baselines/models/MLP/MLP_seed43.npz",
+      "sha256": "21637b3e255184985c89ed0e2d267e21904602345bc7c2333fd071253b2ddbdd"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/MLP/DEVELOPMENT.npz",
+      "sha256": "0762747427061406f36f842785b94d2a820ca47401fd505d52cf16968f7c3706"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/MLP/CROSS_DAY.npz",
+      "sha256": "255c83119920fe203d4420aaae2ce40e9426ae60615dbe5909fc0cbc25a57676"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/baselines/models/CFC/CFC_seed17.npz",
+      "sha256": "4127cc7f4bfbcf89cab1fe0642f19bb9161d2ef571cd7527eb829140fc8520d9"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/baselines/models/CFC/CFC_seed29.npz",
+      "sha256": "c080ed645a1958df12f9757ae0ee4bf74be56f00b1277e57b5c6f4f74a0cdf4b"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/baselines/models/CFC/CFC_seed43.npz",
+      "sha256": "6c59af278b89e74171e0669e419b23ff573ad68e813b01d031a7fdca103db0d7"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/CFC/DEVELOPMENT.npz",
+      "sha256": "385c0780ec41923a93a6776f481cc9bf0dd57c106271f8ca53248d0811013919"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/CFC/CROSS_DAY.npz",
+      "sha256": "af19e9eb54eb6371e01f8306e175fe267e740b8e0b8880626fd2736651339efa"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/frozen_models/imu_force_model.json",
+      "sha256": "ed49ab7ac9f3271fea4e0cbf694d99d9597269e6c1f10d39e4b9c64c624944f2"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/frozen_models/imu_context_model.npz",
+      "sha256": "4611530ba3df9be4dc918c875b18b5113f5104a9220d304decd98a110f8c4457"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/factors/day_2019_05_09__DEVELOPMENT_VALIDATION__1s.npz",
+      "sha256": "97891efa3a6046fe55800329348233351c20568b75715406e0cf0f6379553d70"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/context/day_2019_05_09__DEVELOPMENT_VALIDATION.npz",
+      "sha256": "e57a4ebd893ec1e1f074bf7e312d61a9cef7fc8f3555bf94ba8a97b9891f510c"
+    },
+    {
+      "path": "models/frozen_reference/long_seed17.npz",
+      "sha256": "5537d1cd54c4064af2750012a1db24317661ce1c427bd883e9d9380f1d525dbe"
+    },
+    {
+      "path": "models/frozen_reference/long_seed29.npz",
+      "sha256": "90cffcf56d283b4b7b8ffbb3436cb26115d5ec3a75468ec57fb362fa6bfdf20f"
+    },
+    {
+      "path": "models/frozen_reference/long_seed43.npz",
+      "sha256": "699e25200ae078362d7c3233d9f144feeed9bbd60af922937524bcb8bef91928"
+    },
+    {
+      "path": "models/frozen_reference/short_seed17.npz",
+      "sha256": "14352574f1e444bee30ac1de096f7c2d79c1c99b3f4ff0fbf199591c47d6f5a0"
+    },
+    {
+      "path": "models/frozen_reference/short_seed29.npz",
+      "sha256": "99dfc042756529a6802642dc89819a991a4bf9790a1f5441a5e60a08cae29d6c"
+    },
+    {
+      "path": "models/frozen_reference/short_seed43.npz",
+      "sha256": "8a196062b9d4257e99115edf0585f4e58f0958feba4bd888d697b2d85ebdae60"
+    },
+    {
+      "path": "models/frozen_reference/CALIBRATION.json",
+      "sha256": "36c699c63706bcfc5fe89ea028e2602f9f4b5959fb95e0ea8559845f3544dc99"
+    },
+    {
+      "path": "data/benchmarks/TEXCUP_PVT_ATTACK_DATASET_V1_20261125T224301_463253Z_d60004/common/startup/day_2019_05_09/limited_calibration.json",
+      "sha256": "e557b74637807ca09a13c9405c6fcae4fa1b1633877ff542dc58604f79bf6643"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/factors/day_2019_05_12__INSPECTED_CROSS_DAY_CHECK__1s.npz",
+      "sha256": "cc7977b68162cce107a35671f131b1e93cfa275cdf5b5c42dfb300c7a7eacaca"
+    },
+    {
+      "path": "outputs/VERIFIED_DATA_AND_CAUSAL_IMU_FOUNDATION_20261201T054612544538Z_40c8ac/foundation/context/day_2019_05_12__INSPECTED_CROSS_DAY_CHECK.npz",
+      "sha256": "f78429cd7bc9bf58cd1e3748d7c5d77c161c9111475f2c2ea7eec3018e5f8c16"
+    },
+    {
+      "path": "data/benchmarks/TEXCUP_PVT_ATTACK_DATASET_V1_20261125T224301_463253Z_d60004/common/startup/day_2019_05_12/limited_calibration.json",
+      "sha256": "eb67143f9c62cd52851821b375c06e25da6a61ac4fd376ad744a797969f4fa7d"
+    },
+    {
+      "path": "models/frozen_reference/PAYLOAD_MANIFEST.json",
+      "sha256": "632b28de83588a1d24e1f8d5bc93b2c0d13129d15c344c80c6bbaed1800e632e"
+    }
+  ],
+  "extra_verification": [
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/DIRECT/DEVELOPMENT.npz",
+      "sha256": "e2b26b041f0d710c5f35eb179a9b1a9956f5f81a0fca238e2aac0b0b194c9d94"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/DIRECT/CROSS_DAY.npz",
+      "sha256": "4549b1edfcc27a2ecd0e928a5fb33cab7c3e82eccc814d681ed8ab3f7c9912f7"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/CUSUM/DEVELOPMENT.npz",
+      "sha256": "6502a757e7c0350562b4923727a3ac8d5196bcfef2b89f3fd45f02f3c9c292c1"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/CUSUM/CROSS_DAY.npz",
+      "sha256": "9add9c0a20de0d21478e6d02fdb151c45e7b757d07c05a80aa28188763fa046e"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/EWMA/DEVELOPMENT.npz",
+      "sha256": "2aebb7dc370bf249c57a7b154e2509039965a671e72ef816890d8a472128130c"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/EWMA/CROSS_DAY.npz",
+      "sha256": "05e97d0fe40effdcf3f2c5940601eff2eb4f2dce9a2638646776df56328e86ae"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/SR/DEVELOPMENT.npz",
+      "sha256": "a4278dd2ec53c90b93a1c04c7b3d139a219c587458224bc4adc3453fd9aad7fe"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261202T235113470577Z_f79968/inference/samples/SR/CROSS_DAY.npz",
+      "sha256": "4295dba01d8deef3d9aec4c656b83d490c50bacb4d88a48f6a1ac2e1f61459b1"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/MLP/DEVELOPMENT.npz",
+      "sha256": "0762747427061406f36f842785b94d2a820ca47401fd505d52cf16968f7c3706"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/MLP/CROSS_DAY.npz",
+      "sha256": "255c83119920fe203d4420aaae2ce40e9426ae60615dbe5909fc0cbc25a57676"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/CFC/DEVELOPMENT.npz",
+      "sha256": "385c0780ec41923a93a6776f481cc9bf0dd57c106271f8ca53248d0811013919"
+    },
+    {
+      "path": "outputs/INDEPENDENT_DETECTOR_COMPARISONS_20261203T024442593778Z_f98843/inference/samples/CFC/CROSS_DAY.npz",
+      "sha256": "af19e9eb54eb6371e01f8306e175fe267e740b8e0b8880626fd2736651339efa"
+    }
+  ],
+  "overlays": {},
+  "historical_rows": [
+    {
+      "method": "DIRECT",
+      "role": "DEVELOPMENT_VALIDATION",
+      "GNSS_epochs": 1421,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1735,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "0.5840026741731175",
+      "process_peak_MiB": "75.9765625"
+    },
+    {
+      "method": "DIRECT",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "GNSS_epochs": 5181,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1735,
+      "normal_alarms": 4,
+      "median_amortized_ms_per_epoch": "0.5709921057710865",
+      "process_peak_MiB": "78.34375"
+    },
+    {
+      "method": "CUSUM",
+      "role": "DEVELOPMENT_VALIDATION",
+      "GNSS_epochs": 1421,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1598,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "0.5925444757213231",
+      "process_peak_MiB": "76.0703125"
+    },
+    {
+      "method": "CUSUM",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "GNSS_epochs": 5181,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1598,
+      "normal_alarms": 1,
+      "median_amortized_ms_per_epoch": "0.5942415170816444",
+      "process_peak_MiB": "78.33203125"
+    },
+    {
+      "method": "EWMA",
+      "role": "DEVELOPMENT_VALIDATION",
+      "GNSS_epochs": 1421,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1735,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "0.5814415904292753",
+      "process_peak_MiB": "76.55078125"
+    },
+    {
+      "method": "EWMA",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "GNSS_epochs": 5181,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1735,
+      "normal_alarms": 7,
+      "median_amortized_ms_per_epoch": "0.5783821849063887",
+      "process_peak_MiB": "78.53125"
+    },
+    {
+      "method": "SR",
+      "role": "DEVELOPMENT_VALIDATION",
+      "GNSS_epochs": 1421,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1598,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "0.5627781843771992",
+      "process_peak_MiB": "76.09765625"
+    },
+    {
+      "method": "SR",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "GNSS_epochs": 5181,
+      "neural_parameters": 0,
+      "deployed_payload_stored_bytes": 1598,
+      "normal_alarms": 1,
+      "median_amortized_ms_per_epoch": "0.5780919899633276",
+      "process_peak_MiB": "78.3671875"
+    },
+    {
+      "method": "MLP",
+      "role": "DEVELOPMENT_VALIDATION",
+      "GNSS_epochs": 1421,
+      "neural_parameters": 175395,
+      "deployed_payload_stored_bytes": 660597,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "0.5934723434201264",
+      "process_peak_MiB": "249.0390625"
+    },
+    {
+      "method": "MLP",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "GNSS_epochs": 5181,
+      "neural_parameters": 175395,
+      "deployed_payload_stored_bytes": 660597,
+      "normal_alarms": 5,
+      "median_amortized_ms_per_epoch": "0.5881035321366532",
+      "process_peak_MiB": "271.76953125"
+    },
+    {
+      "method": "CFC",
+      "role": "DEVELOPMENT_VALIDATION",
+      "GNSS_epochs": 1421,
+      "neural_parameters": 73347,
+      "deployed_payload_stored_bytes": 285565,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "0.7343937368050671",
+      "process_peak_MiB": "251.4609375"
+    },
+    {
+      "method": "CFC",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "GNSS_epochs": 5181,
+      "neural_parameters": 73347,
+      "deployed_payload_stored_bytes": 285565,
+      "normal_alarms": 9,
+      "median_amortized_ms_per_epoch": "0.7438531943640224",
+      "process_peak_MiB": "275.2890625"
+    },
+    {
+      "method": "PME_GSD",
+      "role": "DEVELOPMENT_VALIDATION",
+      "GNSS_epochs": 1421,
+      "neural_parameters": 10206,
+      "deployed_payload_stored_bytes": 248360,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "5.039664883884589",
+      "process_peak_MiB": "127.16796875"
+    },
+    {
+      "method": "PME_GSD",
+      "role": "INSPECTED_CROSS_DAY_CHECK",
+      "GNSS_epochs": 5181,
+      "neural_parameters": 10206,
+      "deployed_payload_stored_bytes": 248353,
+      "normal_alarms": 0,
+      "median_amortized_ms_per_epoch": "5.055876240108088",
+      "process_peak_MiB": "256.76171875"
+    }
+  ],
+  "candidate_engine_sha256": "101980db2072dc550fabb80428939c9624c466019083934949b12d1d834a72e4",
+  "final_B": {
+    "tau_s": 30.0,
+    "kappa": 0.25,
+    "eta": 0.5,
+    "persistence_rows": 2
+  }
+}

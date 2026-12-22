@@ -1,0 +1,88 @@
+\section{Computational Cost and Memory Usage}
+\label{supp:computational_cost}
+
+Table~\ref{tab:supp_cpu_cost} reports amortized CPU processing time per GNSS
+epoch (median of three complete normal-history replays), neural parameter
+counts, and stored payload sizes. The final proposed detector
+($r=2$) required 23.84 and 11.36~ms per epoch on 9 and 12~May,
+respectively. Its neural parameter count and stored payload were lower
+than those of the standalone MLP and CfC baselines. Its processing time
+was higher. The three proposed-detector runs ranged from 5.44 to
+26.27~ms per epoch on 9~May and 10.90 to 26.73~ms per epoch on 12~May;
+these measurements describe the recorded CPU replay, not a real-time latency guarantee.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{CPU processing time and stored footprint of selected detectors.}
+\label{tab:supp_cpu_cost}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Detector & \shortstack{Neural\\parameters} & \shortstack{Stored payload\\(KiB)} & \shortstack{9 May\\(ms/epoch)} & \shortstack{12 May\\(ms/epoch)} \\
+\midrule
+Single-window & 0 & 1.69 & 0.6040 & 0.5841 \\
+CUSUM & 0 & 1.56 & 0.6226 & 0.9104 \\
+EWMA & 0 & 1.69 & 0.7298 & 0.7338 \\
+Shiryaev--Roberts & 0 & 1.56 & 0.7061 & 0.7061 \\
+Standalone MLP & 175,395 & 645.11 & 0.7442 & 0.6291 \\
+Standalone CfC & 73,347 & 278.87 & 3.8530 & 3.4750 \\
+Proposed & 10,206 & 242.74 & 23.8382 & 11.3638 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp_cpu_breakdown} reports component times from the
+median-total-time repetition on each day. IMU processing and PME account
+for most of the recorded time. The MLP readouts and GSD together took
+0.280 and 0.208~ms per epoch on 9 and 12~May, respectively.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Processing time by component of the proposed detector.}
+\label{tab:supp_cpu_breakdown}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Component & 9 May (ms/epoch) & 12 May (ms/epoch) \\
+\midrule
+IMU processing and motion context & 17.2599 & 3.9594 \\
+PME computations & 6.2806 & 7.1840 \\
+MLP readouts and GSD & 0.2796 & 0.2081 \\
+Other overhead & 0.0181 & 0.0122 \\
+\midrule
+\textbf{Total} & \textbf{23.8382} & \textbf{11.3638} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp_peak_memory} reports peak process memory during
+replay. The proposed detector used less peak memory than the standalone
+MLP and CfC baselines on both days. The statistical baselines had the
+lowest peak memory. Peak process memory includes full-history arrays
+and framework overhead; it is not streaming-state memory.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Peak process memory during CPU replay.}
+\label{tab:supp_peak_memory}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Detector & 9 May (MiB) & 12 May (MiB) \\
+\midrule
+Single-window & 76.32 & 78.64 \\
+CUSUM & 76.77 & 78.58 \\
+EWMA & 76.24 & 78.76 \\
+Shiryaev--Roberts & 76.84 & 78.75 \\
+Standalone MLP & 248.35 & 271.77 \\
+Standalone CfC & 249.89 & 274.77 \\
+Proposed & 131.89 & 261.23 \\
+\bottomrule
+\end{tabular}
+\end{table}

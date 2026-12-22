@@ -50,3 +50,8 @@ For individual commands, expected outputs and acceptance criteria, follow the [r
 
 
 All seven experiment suites were successfully reproduced in a separate Windows workspace using Python 3.8.19, with the integrity of all 2,127 runtime files verified. The complete checked results are in [the verification report](docs/VERIFICATION.md).
+
+
+## Supplementary computational cost (S8)
+
+See [final-B CPU benchmark and reproduction instructions](docs/S8_COMPUTATIONAL_COST.md) for the separate S8 replay, measured results, and input requirements.
